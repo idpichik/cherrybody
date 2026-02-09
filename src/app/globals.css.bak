@@ -1,0 +1,1740 @@
+:root{
+  --bg:#fbfaf8;
+
+  --text:#191311;
+  --muted:rgba(25,19,17,.70);
+  --muted2:rgba(25,19,17,.55);
+
+  --panel:rgba(255,255,255,.62);
+  --panel2:rgba(255,255,255,.44);
+  --stroke:rgba(20,16,14,.10);
+
+  --accent:#c9b08c;
+  --accent2:#b69772;
+
+  --radius:24px;
+  --shadow:0 22px 70px rgba(0,0,0,.10);
+  --shadow2:0 12px 34px rgba(0,0,0,.08);
+
+  --container:1180px;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  color:var(--text);
+  background:
+    radial-gradient(900px 520px at 18% 12%, rgba(201,176,140,.18), transparent 56%),
+    radial-gradient(820px 520px at 78% 22%, rgba(235,210,195,.22), transparent 60%),
+    radial-gradient(900px 600px at 55% 92%, rgba(160,140,120,.12), transparent 60%),
+    var(--bg);
+  font-family: var(--font-sans), system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  letter-spacing:-0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a{ color:inherit; text-decoration:none; }
+img{ max-width:100%; display:block; }
+::selection{ background: rgba(201,176,140,.35); }
+
+.container{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:0 20px;
+}
+
+/* Typography */
+.h1{
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight:400;
+  letter-spacing:-0.02em;
+  line-height:1.01;
+  margin:0;
+  font-size:clamp(40px, 4.8vw, 72px);
+}
+.h2{
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight:400;
+  letter-spacing:-0.02em;
+  margin:0;
+  line-height:1.12;
+  font-size:clamp(28px, 3vw, 44px);
+}
+.lead{
+  margin:14px 0 0;
+  color:var(--muted);
+  font-size:clamp(16px, 1.2vw, 18px);
+  line-height:1.7;
+  max-width:56ch;
+}
+
+/* Nav */
+.nav{
+  position:sticky;
+  top:0;
+  z-index:50;
+  backdrop-filter: blur(14px);
+  background:rgba(251,250,248,.74);
+  border-bottom:1px solid rgba(20,16,14,.08);
+}
+.navInner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:72px;
+  gap:14px;
+}
+.brand{
+  display:flex; align-items:center; gap:10px;
+  font-weight:650;
+  letter-spacing:0.02em;
+}
+.brandMark{
+  width:34px; height:34px;
+  border-radius:999px;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255,255,255,.92), rgba(201,176,140,.22)),
+    linear-gradient(180deg, rgba(201,176,140,.40), rgba(182,151,114,.16));
+  border:1px solid rgba(20,16,14,.10);
+  box-shadow: 0 10px 20px rgba(0,0,0,.06);
+}
+.navLinks{
+  display:none;
+  gap:18px;
+  color:var(--muted);
+  font-size:14px;
+}
+.navLinks a{
+  padding:10px 10px;
+  border-radius:14px;
+}
+.navLinks a:hover{
+  background:rgba(255,255,255,.62);
+  color:var(--text);
+}
+.navCtas{ display:flex; gap:10px; align-items:center; }
+
+/* Buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  height:46px;
+  padding:0 18px;
+  border-radius:999px;
+  border:1px solid rgba(20,16,14,.12);
+  background:rgba(255,255,255,.56);
+  box-shadow:0 10px 24px rgba(0,0,0,.06);
+  font-weight:650;
+  font-size:14px;
+  cursor:pointer;
+  transition:transform .14s ease, box-shadow .14s ease, background .14s ease, border-color .14s ease;
+}
+.btn:hover{
+  transform:translateY(-1px);
+  box-shadow:0 14px 30px rgba(0,0,0,.08);
+  border-color: rgba(20,16,14,.16);
+}
+.btn:active{ transform:translateY(0px); }
+.btn:focus-visible{
+  outline:none;
+  box-shadow: 0 0 0 4px rgba(201,176,140,.26), 0 14px 30px rgba(0,0,0,.08);
+}
+.btnPrimary{
+  background: linear-gradient(180deg, rgba(201,176,140,.96), rgba(182,151,114,.92));
+  border-color: rgba(20,16,14,.14);
+}
+.btnGhost{
+  background:rgba(255,255,255,.42);
+}
+
+/* Hero */
+.hero{ padding: clamp(28px, 4vw, 56px) 0 26px; }
+.heroGrid{
+  display:grid;
+  grid-template-columns: 1.12fr .88fr;
+  gap: clamp(18px, 3vw, 38px);
+  align-items:center;
+}
+.pillRow{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px; }
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.58);
+  border:1px solid rgba(20,16,14,.10);
+  color:var(--muted);
+  font-size:13px;
+}
+.heroButtons{ display:flex; flex-wrap:wrap; gap:12px; margin-top:18px; }
+
+.trustRow{ display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+.trustItem{
+  padding:12px 14px;
+  border-radius:18px;
+  background:rgba(255,255,255,.52);
+  border:1px solid rgba(20,16,14,.10);
+  box-shadow:var(--shadow2);
+}
+.trustNum{ font-weight:850; }
+.trustLabel{ color:var(--muted2); font-size:12px; margin-top:4px; }
+
+.heroImageWrap{
+  position:relative;
+  width:100%;
+  aspect-ratio: 4 / 5;
+  border-radius: calc(var(--radius) + 14px);
+  overflow:hidden;
+  border:1px solid rgba(20,16,14,.10);
+  box-shadow: var(--shadow);
+  background: rgba(255,255,255,.30);
+}
+.heroImageWrap:after{
+  content:"";
+  position:absolute; inset:0;
+  background:
+    radial-gradient(55% 55% at 40% 16%, rgba(255,255,255,.26), transparent 62%),
+    linear-gradient(180deg, rgba(255,255,255,.16), transparent 40%, rgba(0,0,0,.04));
+  pointer-events:none;
+}
+.heroImage{
+  object-fit:cover;
+  transform: scale(1.02);
+  filter: saturate(1.02) contrast(1.02);
+}
+
+/* Sections */
+.section{ padding: 26px 0; }
+.sectionHead{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:14px;
+}
+.sectionSub{
+  color:var(--muted);
+  line-height:1.6;
+  max-width:62ch;
+}
+.panel{
+  border-radius: calc(var(--radius) + 8px);
+  background: var(--panel);
+  border:1px solid var(--stroke);
+  box-shadow: var(--shadow2);
+  padding: clamp(16px, 2.2vw, 22px);
+}
+
+/* Cards */
+.grid3{ display:grid; grid-template-columns: repeat(3, 1fr); gap:14px; }
+
+.card{
+  position:relative;
+  border-radius: var(--radius);
+  background: rgba(255,255,255,.58);
+  border:1px solid rgba(20,16,14,.10);
+  padding:18px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.06);
+  min-height:148px;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 18px 44px rgba(0,0,0,.08);
+  border-color: rgba(20,16,14,.14);
+}
+.iconDot{
+  position:absolute;
+  top:16px; left:16px;
+  width:32px; height:32px;
+  border-radius:999px;
+  border:1px solid rgba(20,16,14,.10);
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.92), rgba(201,176,140,.16));
+}
+.cardTitle{ font-weight:850; margin:44px 0 8px; }
+.cardText{ margin:0; color:var(--muted); line-height:1.58; font-size:14px; }
+
+/* Quote / Price */
+.quoteGrid{
+  display:grid;
+  grid-template-columns: .95fr 1.05fr;
+  gap:14px;
+  align-items:stretch;
+}
+.quote{
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(22px, 2.2vw, 34px);
+  line-height:1.12;
+  letter-spacing:-0.02em;
+  margin:0;
+}
+.quoteHint{ margin-top:12px; color:var(--muted); line-height:1.6; }
+.priceBox{ display:flex; flex-direction:column; justify-content:center; gap:10px; height:100%; }
+.priceBig{ font-family: var(--font-serif), Georgia, serif; font-size: clamp(34px, 3.4vw, 56px); margin:0; }
+.priceMeta{ color:var(--muted); margin:0; line-height:1.5; }
+.priceActions{ display:flex; gap:12px; flex-wrap:wrap; margin-top:6px; }
+
+/* Marquee (исправлено: компактный, без "среза", с фейдом краёв) */
+.marquee{
+  position:relative;
+  overflow:hidden;
+  border-top:1px solid rgba(20,16,14,.08);
+  border-bottom:1px solid rgba(20,16,14,.08);
+  background: rgba(255,255,255,.34);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+.marqueeInner{
+  display:flex;
+  gap:18px;
+  padding:14px 0;
+  white-space:nowrap;
+  will-change: transform;
+  animation: scroll 16s linear infinite;
+}
+.marqueeItem{
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(22px, 2.2vw, 32px);
+  line-height: 1;
+  opacity:.86;
+}
+.star{
+  display:inline-block;
+  width:9px; height:9px;
+  border-radius:2px;
+  transform: rotate(45deg);
+  background: linear-gradient(180deg, rgba(201,176,140,.95), rgba(182,151,114,.92));
+  margin:0 10px 2px;
+}
+@keyframes scroll{
+  from{ transform: translateX(0); }
+  to{ transform: translateX(-50%); }
+}
+
+/* Gallery */
+.galleryGrid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:14px;
+}
+.frame{
+  position:relative;
+  border-radius: calc(var(--radius) + 10px);
+  overflow:hidden;
+  border:1px solid rgba(20,16,14,.10);
+  background: rgba(255,255,255,.30);
+  box-shadow: var(--shadow2);
+  aspect-ratio: 4 / 3;
+}
+.frame:after{
+  content:"";
+  position:absolute; inset:0;
+  background: radial-gradient(55% 55% at 40% 16%, rgba(255,255,255,.18), transparent 62%);
+  pointer-events:none;
+}
+
+/* Testimonials (наклонные карточки) */
+.noteGrid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:14px;
+}
+.note{
+  border-radius: var(--radius);
+  background: rgba(255,255,255,.60);
+  border:1px solid rgba(20,16,14,.10);
+  padding:18px;
+  box-shadow: 0 14px 40px rgba(0,0,0,.08);
+}
+.note:nth-child(1){ transform: rotate(-2deg); }
+.note:nth-child(2){ transform: rotate(1deg); }
+.note:nth-child(3){ transform: rotate(-1deg); }
+.noteText{ margin:0; color:var(--muted); line-height:1.65; }
+.noteMeta{ margin-top:12px; font-weight:800; }
+.noteRole{ margin-top:4px; color:var(--muted2); font-size:12px; }
+
+/* Form */
+.fieldTitle{ font-weight:850; margin:0 0 10px; }
+.input{
+  width:100%;
+  height:46px;
+  border-radius:14px;
+  border:1px solid rgba(20,16,14,.12);
+  padding:0 12px;
+  background:rgba(255,255,255,.56);
+  outline:none;
+  transition: box-shadow .14s ease, border-color .14s ease, background .14s ease;
+}
+.input:focus{
+  border-color: rgba(182,151,114,.45);
+  box-shadow: 0 0 0 4px rgba(201,176,140,.22);
+  background: rgba(255,255,255,.70);
+}
+
+/* FAQ */
+.faq details{
+  border-radius:18px;
+  background: rgba(255,255,255,.52);
+  border:1px solid rgba(20,16,14,.10);
+  padding:14px 16px;
+}
+.faq details + details{ margin-top:10px; }
+.faq summary{
+  cursor:pointer;
+  font-weight:800;
+  list-style:none;
+}
+.faq summary::-webkit-details-marker{ display:none; }
+.faq p{ margin:10px 0 0; color:var(--muted); line-height:1.6; }
+
+.footer{ padding: 34px 0 44px; color:var(--muted); }
+
+@media (max-width: 980px){
+  .heroGrid{ grid-template-columns:1fr; }
+  .heroImageWrap{ aspect-ratio: 16/11; }
+  .quoteGrid{ grid-template-columns:1fr; }
+  .galleryGrid{ grid-template-columns:1fr; }
+  .noteGrid{ grid-template-columns:1fr; }
+}
+@media (min-width: 980px){
+  .navLinks{ display:flex; }
+}
+@media (max-width: 860px){
+  .grid3{ grid-template-columns:1fr; }
+}
+/* =========================
+   POLISH v2 (premium finish)
+   ========================= */
+
+/* Slightly warmer base + more expensive shadows */
+:root{
+  --bg:#faf8f5;
+  --shadow:0 26px 90px rgba(0,0,0,.10);
+  --shadow2:0 14px 40px rgba(0,0,0,.08);
+  --stroke:rgba(20,16,14,.09);
+}
+
+/* Smooth anchor scroll + better section jumps under sticky header */
+html{ scroll-behavior:smooth; }
+section[id], div[id]{ scroll-margin-top: 92px; }
+
+/* Subtle grain overlay (premium feel) */
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.055;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+}
+body > *{ position:relative; z-index:1; }
+
+/* Make italics look deliberate */
+.h1 em, .quote em{
+  font-style: italic;
+  color: rgba(25,19,17,.86);
+}
+
+/* Refine hero rhythm */
+.hero{ padding: clamp(30px, 4.2vw, 62px) 0 30px; }
+.lead{ max-width: 60ch; }
+
+/* Panels a bit rounder + more glassy */
+.panel{
+  border-radius: calc(var(--radius) + 12px);
+  background: rgba(255,255,255,.60);
+  box-shadow: var(--shadow2);
+}
+
+/* Cards: less “flat”, more editorial */
+.card{
+  background: rgba(255,255,255,.60);
+  box-shadow: 0 12px 34px rgba(0,0,0,.06);
+}
+.card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 20px 58px rgba(0,0,0,.08);
+}
+.cardTitle{
+  letter-spacing: -0.01em;
+}
+
+/* Reviews: more like Aligna “notes” */
+.note{
+  position:relative;
+  background: rgba(255,255,255,.66);
+  border-color: rgba(20,16,14,.09);
+}
+.note:before{
+  content:"";
+  position:absolute;
+  top:14px; left:14px;
+  width:28px; height:28px;
+  border-radius:999px;
+  border:1px solid rgba(20,16,14,.10);
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.92), rgba(201,176,140,.16));
+}
+.noteText{ margin-top: 34px; }
+
+.note:nth-child(1){ transform: rotate(-2.8deg) translateY(6px); }
+.note:nth-child(2){ transform: rotate(1.6deg) translateY(0px); }
+.note:nth-child(3){ transform: rotate(-1.4deg) translateY(10px); }
+
+/* Marquee: tighter and more “brand” */
+.marquee{
+  background: rgba(255,255,255,.28);
+}
+.marqueeInner{ padding: 12px 0; animation-duration: 18s; }
+.star{ opacity: .9; }
+
+/* Gallery frames: a bit deeper */
+.frame{
+  box-shadow: 0 16px 46px rgba(0,0,0,.09);
+}
+
+/* Inputs: more premium focus */
+.input:focus{
+  border-color: rgba(182,151,114,.55);
+  box-shadow: 0 0 0 4px rgba(201,176,140,.20), 0 16px 40px rgba(0,0,0,.06);
+}
+
+/* Reduce “over-white” on very large screens */
+@media (min-width: 1280px){
+  .container{ max-width: 1220px; }
+}
+/* =========================
+   ACCENT BAND + FINAL POLISH
+   ========================= */
+
+/* More “expensive” vertical rhythm */
+.section{ padding: 34px 0; }
+.sectionHead{ margin-bottom: 18px; }
+
+/* A subtle top separator line for sections (like premium templates) */
+.section + .section{
+  position: relative;
+}
+.section + .section:before{
+  content:"";
+  position:absolute;
+  top:-18px; left:0; right:0;
+  height:1px;
+  background: linear-gradient(to right, transparent, rgba(20,16,14,.08), transparent);
+}
+
+/* Dark accent band (Aligna-like) */
+.accentBand{
+  position: relative;
+  border-radius: calc(var(--radius) + 14px);
+  overflow: hidden;
+  border: 1px solid rgba(20,16,14,.10);
+  box-shadow: var(--shadow);
+  background:
+    radial-gradient(900px 520px at 18% 10%, rgba(201,176,140,.22), transparent 55%),
+    radial-gradient(820px 520px at 78% 22%, rgba(235,210,195,.16), transparent 60%),
+    linear-gradient(135deg, rgba(35,42,37,.96), rgba(54,62,54,.94));
+  padding: clamp(18px, 2.6vw, 26px);
+}
+
+.accentBand:after{
+  content:"";
+  position:absolute; inset:-20%;
+  background:
+    radial-gradient(60% 50% at 20% 20%, rgba(255,255,255,.10), transparent 60%),
+    radial-gradient(60% 50% at 80% 35%, rgba(255,255,255,.06), transparent 60%);
+  pointer-events:none;
+  transform: rotate(-8deg);
+}
+
+.accentGrid{
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.accentKicker{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.08);
+  color: rgba(255,255,255,.78);
+  font-size: 12px;
+}
+
+.accentTitle{
+  margin: 14px 0 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  color: rgba(255,255,255,.92);
+  font-size: clamp(28px, 3.2vw, 46px);
+}
+
+.accentText{
+  margin: 10px 0 0;
+  color: rgba(255,255,255,.68);
+  line-height: 1.7;
+  max-width: 58ch;
+}
+
+.accentActions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top: 16px;
+}
+
+/* Buttons on dark */
+.btnOnDark{
+  background: linear-gradient(180deg, rgba(201,176,140,.98), rgba(182,151,114,.92));
+  border-color: rgba(255,255,255,.10);
+}
+.btnOnDarkGhost{
+  background: rgba(255,255,255,.10);
+  border-color: rgba(255,255,255,.16);
+  color: rgba(255,255,255,.86);
+  box-shadow: none;
+}
+.btnOnDarkGhost:hover{
+  background: rgba(255,255,255,.14);
+}
+
+/* Right side mini-cards */
+.accentAside{
+  display:grid;
+  gap:12px;
+}
+.accentMini{
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.08);
+  padding: 14px 14px;
+}
+.accentMiniTitle{
+  color: rgba(255,255,255,.90);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.accentMiniText{
+  margin-top: 6px;
+  color: rgba(255,255,255,.66);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Testimonials: tasteful tilt on desktop, straight on mobile */
+.noteGrid{ perspective: 1200px; }
+.note{
+  transform-origin: 50% 60%;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.note:hover{
+  box-shadow: 0 18px 60px rgba(0,0,0,.10);
+  transform: translateY(-2px) rotate(-1deg);
+}
+.note:nth-child(2):hover{ transform: translateY(-2px) rotate(1deg); }
+
+@media (max-width: 980px){
+  .accentGrid{ grid-template-columns: 1fr; }
+  .note{ transform: none !important; }
+  .note:hover{ transform: none !important; }
+}
+
+/* =========================
+   Aligna-like motion + width
+   ========================= */
+
+/* Scroll reveal (не конфликтует с transform: используем translate-свойство) */
+.reveal{
+  opacity: 0;
+  translate: 0 18px;
+  filter: blur(10px);
+  transition:
+    opacity 720ms cubic-bezier(.2,.8,.2,1),
+    translate 720ms cubic-bezier(.2,.8,.2,1),
+    filter 900ms cubic-bezier(.2,.8,.2,1);
+  will-change: opacity, translate, filter;
+}
+.reveal.is-in{
+  opacity: 1;
+  translate: 0 0;
+  filter: blur(0);
+}
+@media (prefers-reduced-motion: reduce){
+  .reveal{ opacity:1; translate:0 0; filter:none; transition:none; }
+}
+
+/* Wider + slightly larger typography so 100% zoom feels premium */
+:root{ --container: 1320px; }
+.container{ padding: 0 clamp(18px, 2.4vw, 44px); }
+.h1{ font-size: clamp(44px, 5.4vw, 86px); line-height: 0.99; }
+.lead{ font-size: clamp(16px, 1.35vw, 19px); }
+.heroGrid{ grid-template-columns: 1.08fr .92fr; }
+
+/* Make cards/notes appear smoother */
+.card, .note, .frame, .panel{ transform: translateZ(0); }
+
+/* =========================
+   ALIGN-AESTHETIC TUNING
+   ========================= */
+
+/* Wider layout (less side air at 100% zoom) */
+:root{
+  --container: 1480px;
+  --edge: clamp(14px, 1.4vw, 26px);
+}
+.container{
+  padding-left: var(--edge) !important;
+  padding-right: var(--edge) !important;
+}
+
+/* Bigger hero headline slightly (Aligna feel) */
+.h1{
+  font-size: clamp(46px, 5.6vw, 92px) !important;
+  line-height: 0.985 !important;
+}
+
+/* Reveal: NO blur, smoother + calmer */
+.reveal{
+  filter: none !important;
+  opacity: 0;
+  translate: 0 22px;
+  transition:
+    opacity 980ms cubic-bezier(.2,.8,.2,1),
+    translate 980ms cubic-bezier(.2,.8,.2,1) !important;
+}
+.reveal.is-in{
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Less “rigid grid”: tiny natural offsets on desktop */
+@media (min-width: 980px){
+  .grid3 > :nth-child(2){ margin-top: 10px; }
+  .grid3 > :nth-child(3){ margin-top: 4px; }
+
+  .galleryGrid > :nth-child(2){ margin-top: 12px; }
+  .galleryGrid > :nth-child(3){ margin-top: 6px; }
+
+  .noteGrid > :nth-child(2){ margin-top: 10px; }
+}
+
+/* Make the accent band feel more “wide” (visually) */
+.accentBand{
+  border-radius: calc(var(--radius) + 16px) !important;
+}
+@media (min-width: 1200px){
+  .accentBand{
+    width: calc(100% + (var(--edge) * 2));
+    margin-left: calc(var(--edge) * -1);
+    margin-right: calc(var(--edge) * -1);
+  }
+}
+
+/* =========================
+   DARK FOOTER (Aligna-like)
+   ========================= */
+.footerDark{
+  margin-top: 0;
+  padding: 70px 0 56px;
+  background:
+    radial-gradient(900px 520px at 18% 10%, rgba(201,176,140,.18), transparent 55%),
+    radial-gradient(820px 520px at 78% 22%, rgba(235,210,195,.12), transparent 60%),
+    linear-gradient(135deg, rgba(18,22,19,1), rgba(32,40,34,1));
+  color: rgba(255,255,255,.84);
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+.footerDark a{
+  color: rgba(255,255,255,.74);
+}
+.footerDark a:hover{
+  color: rgba(255,255,255,.95);
+}
+.footerDarkTop{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap: 26px;
+  flex-wrap:wrap;
+}
+.footerDarkLogo{
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(34px, 4vw, 64px);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: rgba(255,255,255,.92);
+}
+.footerDarkNav{
+  display:flex;
+  gap: 14px;
+  flex-wrap:wrap;
+  padding-top: 10px;
+}
+.footerDarkMeta{
+  margin-top: 34px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  display:flex;
+  justify-content:space-between;
+  gap: 12px;
+  flex-wrap:wrap;
+  font-size: 13px;
+  color: rgba(255,255,255,.62);
+}
+
+/* =========================
+   FULL-BLEED SYSTEM (Aligna)
+   ========================= */
+
+/* Even wider + less side padding */
+:root{
+  --container: 1760px;
+  --edge: clamp(10px, 1.1vw, 22px);
+}
+.container{
+  padding-left: var(--edge) !important;
+  padding-right: var(--edge) !important;
+}
+
+/* Break out of centered grid */
+.bleed{
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+.bleedInner{
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--edge);
+}
+.bleedPad{
+  padding: 0 var(--edge);
+}
+
+/* Hero: make image feel closer to edge (Aligna-like) */
+.heroGridWide{
+  gap: clamp(22px, 4.2vw, 74px) !important;
+}
+.heroGridWide .heroImageWrap{
+  margin-right: calc(var(--edge) * -1) !important;
+}
+@media (min-width: 1400px){
+  .heroGrid{ grid-template-columns: 1.15fr .85fr !important; }
+}
+
+/* Atmosphere gallery: full width row */
+.galleryWide{
+  max-width: none;
+  margin: 0 auto;
+  padding: 0 var(--edge);
+}
+@media (min-width: 1100px){
+  .galleryGrid{
+    gap: clamp(14px, 2.2vw, 30px) !important;
+  }
+}
+
+/* Accent band: also full width feel */
+.accentBand{
+  width: 100%;
+}
+
+/* =========================
+   SAFE CONTENT vs BLEED (Aligna logic)
+   Backgrounds/visuals can bleed, text stays centered.
+   ========================= */
+
+:root{
+  --container: 1560px;                      /* safe content width */
+  --edge: clamp(18px, 2vw, 46px);           /* safe side padding for text */
+  --bleedEdge: clamp(12px, 1.2vw, 28px);    /* tighter padding for full-width visuals */
+  --bleedMax: 1900px;                       /* wide visual max */
+}
+
+/* SAFE content container */
+.container{
+  max-width: var(--container) !important;
+  margin: 0 auto !important;
+  padding-left: var(--edge) !important;
+  padding-right: var(--edge) !important;
+}
+
+/* BLEED wrappers should not force text to edges */
+.bleedInner{
+  max-width: var(--bleedMax) !important;
+  margin: 0 auto !important;
+  padding-left: var(--bleedEdge) !important;
+  padding-right: var(--bleedEdge) !important;
+}
+.bleedPad{
+  padding-left: var(--bleedEdge) !important;
+  padding-right: var(--bleedEdge) !important;
+}
+.galleryWide{
+  padding-left: var(--bleedEdge) !important;
+  padding-right: var(--bleedEdge) !important;
+}
+
+/* Hero: keep text safe, but let image feel closer to the edge */
+@media (min-width: 1100px){
+  .heroImageWrap{
+    margin-right: calc(var(--edge) * -0.65);
+  }
+}
+
+/* Accent band: full width block, but inner content stays safe */
+.accentBand .accentGrid{
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-left: var(--edge);
+  padding-right: var(--edge);
+}
+
+/* =========================
+   SPLIT CTA (Aligna-style)
+   ========================= */
+.splitCta{
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 28px 80px rgba(0,0,0,.14);
+  background: #1f2622;
+  min-height: clamp(420px, 52vh, 640px);
+}
+.splitImg{
+  position: relative;
+  background: #0f1412;
+}
+.splitPanel{
+  padding: clamp(24px, 3.2vw, 54px);
+  color: rgba(255,255,255,.92);
+  background: radial-gradient(1200px 600px at 30% 15%, rgba(255,255,255,.08), transparent 60%),
+              radial-gradient(900px 520px at 90% 85%, rgba(225,205,160,.10), transparent 60%),
+              linear-gradient(180deg, #2b3530, #1f2622);
+}
+.splitKicker{
+  font-size: 12px;
+  letter-spacing: .18em;
+  opacity: .85;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.splitTitle{
+  font-family: var(--serif);
+  font-size: clamp(34px, 3.2vw, 64px);
+  line-height: 1.02;
+  margin-bottom: 14px;
+}
+.splitText{
+  color: rgba(255,255,255,.72);
+  line-height: 1.6;
+  max-width: 52ch;
+  margin-bottom: 22px;
+}
+.splitForm{
+  display: grid;
+  gap: 12px;
+  max-width: 620px;
+}
+.darkInput{
+  width: 100%;
+  height: 52px;
+  border-radius: 999px;
+  padding: 0 18px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.16);
+  color: rgba(255,255,255,.92);
+  outline: none;
+}
+.darkInput::placeholder{ color: rgba(255,255,255,.52); }
+.darkInput:focus{
+  border-color: rgba(225,205,160,.55);
+  box-shadow: 0 0 0 6px rgba(225,205,160,.12);
+}
+.darkBtn{
+  height: 54px;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  background: #e7f1c9; /* aligna-like light button */
+  color: #1a1f1c;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.splitHint{
+  margin-top: 14px;
+  font-size: 12px;
+  color: rgba(255,255,255,.55);
+  line-height: 1.5;
+}
+
+@media (max-width: 980px){
+  .splitCta{ grid-template-columns: 1fr; }
+  .splitImg{ min-height: 320px; }
+}
+
+/* ===========================
+   Aligna-like layout overrides
+   =========================== */
+
+:root{
+  --container: 1280px;
+  --containerWide: 1480px;
+  --gutter: clamp(18px, 3.8vw, 56px);
+  --sectionY: clamp(56px, 7vw, 110px);
+
+  --ink: rgba(25,19,17,.92);
+  --muted: rgba(25,19,17,.62);
+}
+
+/* фон "живее": мягкие блики + лёгкая глубина */
+body{
+  background:
+    radial-gradient(1200px 700px at 18% -10%, rgba(234,225,214,.65), transparent 60%),
+    radial-gradient(900px 520px at 90% 8%, rgba(237,229,219,.55), transparent 62%),
+    linear-gradient(180deg, #fbfaf8 0%, #f7f4ef 55%, #fbfaf8 100%);
+  color: var(--ink);
+}
+
+/* зернистость (очень subtle) */
+body::before{
+  content:"";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  background-size: 260px 260px;
+  mix-blend-mode: multiply;
+}
+
+/* чтобы full-bleed элементы не создавали горизонтальный скролл */
+main{ overflow-x: clip; }
+
+/* контейнеры: меньше "воздуха" по бокам, как у Aligna */
+.container{
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* там где ты уже используешь heroGridWide вместе с container */
+.container.heroGridWide{
+  max-width: var(--containerWide);
+}
+
+/* если захочешь использовать где-то отдельно */
+.containerWide{
+  max-width: var(--containerWide);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* full-bleed фон/полосы: фон до краёв, контент внутри — по контейнеру */
+.bleed{
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+.section{
+  padding-block: var(--sectionY);
+}
+
+/* Reveal: только opacity + translate (без blur) */
+.reveal{
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 800ms cubic-bezier(.16,1,.3,1),
+    transform 800ms cubic-bezier(.16,1,.3,1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.isVisible{
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+@media (prefers-reduced-motion: reduce){
+  .reveal{
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Footer: глубже и "дороже" */
+.footerDark{
+  background:
+    radial-gradient(900px 520px at 20% 0%, rgba(165,140,95,.14), transparent 62%),
+    linear-gradient(180deg, #263228 0%, #1b241f 100%);
+}
+.footerDark .container{
+  max-width: var(--containerWide);
+}
+
+
+/* ===== Aligna pass 2 (width + rhythm + marquee + split-cta) ===== */
+:root{
+  --container: 1320px;
+  --containerWide: 1640px;
+  --gutter: clamp(16px, 2.6vw, 64px);
+  --sectionY: clamp(44px, 5.8vw, 104px);
+}
+
+html{ scroll-behavior:smooth; }
+
+/* шире навигация (как у Aligna: фон во всю ширину, контент шире) */
+.navInner{ max-width: var(--containerWide); }
+
+/* HERO: чуть “живее” — точки/блики + картинка чуть вылезает вправо */
+.hero.section{ position: relative; }
+.hero.section::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:.30;
+  background:
+    radial-gradient(circle at 18% 62%, rgba(238,244,194,.75) 0 6px, transparent 7px),
+    radial-gradient(circle at 38% 64%, rgba(238,244,194,.65) 0 5px, transparent 6px),
+    radial-gradient(circle at 58% 62%, rgba(238,244,194,.60) 0 5px, transparent 6px),
+    radial-gradient(circle at 78% 64%, rgba(238,244,194,.55) 0 5px, transparent 6px);
+}
+.heroGrid{ gap: clamp(28px, 4.2vw, 72px); }
+.heroImageWrap{
+  width: min(760px, 46vw);
+  margin-right: calc(-1 * var(--gutter));
+  border-radius: clamp(26px, 3vw, 44px);
+  box-shadow: 0 22px 60px rgba(25,19,17,.10);
+}
+
+/* читаемость текста как у Aligna (не слишком широко) */
+.lead{ max-width: 56ch; }
+.sectionSub{ max-width: 64ch; }
+
+/* ритм секций: не одинаковые “пробелы” везде */
+#how.section, #result.section{ padding-block: clamp(40px, 4.8vw, 84px); }
+#faq.section, #lead.section{ padding-top: clamp(36px, 4vw, 72px); }
+
+/* карточки: чуть более “дорогие” */
+.card{
+  border-radius: 22px;
+  border: 1px solid rgba(25,19,17,.08);
+  box-shadow: 0 16px 44px rgba(25,19,17,.07);
+}
+.panel{
+  border-radius: 26px;
+  border: 1px solid rgba(25,19,17,.08);
+  box-shadow: 0 18px 54px rgba(25,19,17,.08);
+}
+
+/* marquee -> крупнее и мягче, как у Aligna (большая типографика-подложка) */
+.marquee{
+  position: relative;
+  padding-block: clamp(28px, 3.5vw, 56px);
+  border-top: 1px solid rgba(25,19,17,.08);
+  border-bottom: 1px solid rgba(25,19,17,.08);
+  background:
+    radial-gradient(900px 420px at 30% 50%, rgba(230,215,195,.55), transparent 65%),
+    radial-gradient(700px 360px at 78% 45%, rgba(240,232,220,.55), transparent 66%);
+}
+.marqueeInner{
+  gap: clamp(34px, 4vw, 80px);
+  font-size: clamp(46px, 6.8vw, 120px);
+  line-height: 1;
+  opacity: .22;
+  letter-spacing: -0.02em;
+}
+.marqueeItem{ text-transform: uppercase; }
+.star{
+  width: 10px; height: 10px;
+  border-radius: 999px;
+  background: rgba(165,140,95,.55);
+  opacity: .9;
+}
+
+/* atmosphere: шире + сильнее “фото-объекты” */
+.galleryWide{ max-width: var(--containerWide); margin-inline: auto; padding-inline: var(--gutter); }
+.galleryGrid{ gap: clamp(14px, 2vw, 26px); }
+.frame{ border-radius: clamp(18px, 2.2vw, 32px); box-shadow: 0 18px 50px rgba(25,19,17,.10); }
+
+/* SplitCta: full-bleed как у Aligna (фон до краёв, текст в safe зоне) */
+.splitCta{
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  border-radius: clamp(20px, 2.4vw, 34px);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: 0 26px 70px rgba(25,19,17,.18);
+}
+.splitCtaInner{
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  min-height: clamp(360px, 42vw, 560px);
+}
+.splitCtaMedia{ position: relative; }
+.splitCtaImg{ object-fit: cover; object-position: 50% 38%; filter: saturate(.98) contrast(.98); }
+.splitCtaPanel{
+  background:
+    radial-gradient(700px 420px at 20% 0%, rgba(165,140,95,.20), transparent 62%),
+    linear-gradient(180deg, #2b3630 0%, #1c2621 100%);
+  color: rgba(255,255,255,.92);
+  display: grid;
+  align-content: center;
+}
+.splitCtaPanelInner{
+  padding: clamp(22px, 3vw, 56px);
+  max-width: 560px; /* ключевое: текст НЕ у края */
+}
+.splitCtaKicker{
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .75;
+}
+.splitCtaTitle{
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.05;
+  margin: 10px 0 10px;
+}
+.splitCtaText{ opacity: .78; max-width: 60ch; }
+.splitCtaForm{
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+.inputDark{
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  color: rgba(255,255,255,.92);
+}
+.inputDark::placeholder{ color: rgba(255,255,255,.55); }
+.btnLime{
+  background: #eef4c2;
+  color: rgba(25,19,17,.92);
+  border: 1px solid rgba(0,0,0,.06);
+}
+.btnLime:hover{ filter: brightness(.98); }
+.splitCtaNote{ margin-top: 10px; font-size: 12px; opacity: .72; line-height: 1.45; }
+
+@media (max-width: 980px){
+  .heroImageWrap{ margin-right: 0; width: 100%; }
+  .splitCtaInner{ grid-template-columns: 1fr; }
+  .splitCtaMedia{ min-height: 220px; }
+  .splitCtaPanelInner{ max-width: none; }
+}
+/* ===== end pass 2 ===== */
+
+
+/* ===== Base layout fix (Aligna-like geometry, no blur reveals) ===== */
+:root{
+  --container: 1480px;          /* было узко -> делаем шире */
+  --containerWide: 1720px;
+  --gutter: clamp(16px, 2.0vw, 52px);
+  --sectionY: clamp(34px, 4.2vw, 78px);
+}
+
+/* контейнер шире + меньше ощущения "всё в середине" */
+.container{
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ритм секций: меньше одинаковой пустоты */
+.section{ padding-block: var(--sectionY); }
+.hero.section{
+  padding-top: clamp(70px, 7vw, 110px);
+  padding-bottom: clamp(44px, 5.5vw, 86px);
+}
+
+/* заголовок секции: безопасная ширина текста, но не слишком узко */
+.sectionHead{
+  gap: clamp(14px, 2.4vw, 44px);
+}
+.sectionHead .sectionSub{
+  max-width: 60ch;
+}
+
+/* карточки: чуть плотнее и "дороже" */
+.grid3{ gap: clamp(12px, 1.6vw, 22px); }
+.card{ border-radius: 20px; }
+.cardTitle{ font-size: 16px; }
+.cardText{ font-size: 13px; line-height: 1.55; }
+
+/* marquee: у тебя стало слишком "бледно" -> делаем видимее, но не кричащим */
+.marquee{
+  padding-block: clamp(18px, 2.4vw, 38px);
+}
+.marqueeInner{
+  font-size: clamp(54px, 7.4vw, 132px);
+  opacity: .14;
+}
+
+/* reveal: без blur, только opacity + translate */
+.reveal{
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity .85s cubic-bezier(.2,.7,.2,1),
+    transform .85s cubic-bezier(.2,.7,.2,1);
+  will-change: opacity, transform;
+}
+.reveal.isVisible{
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce){
+  .reveal{ transition:none; opacity:1; transform:none; }
+}
+
+/* Split CTA: делаем как в Aligna — фон/блок во всю ширину, а текст НЕ у края */
+.splitBand{
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  border-radius: 0;                 /* ключ: убираем "пилюлю" */
+  border-top: 1px solid rgba(255,255,255,.08);
+  border-bottom: 1px solid rgba(0,0,0,.08);
+}
+.splitBandInner{
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  min-height: clamp(360px, 40vw, 560px);
+}
+.splitBandMedia{ position: relative; }
+.splitBandImg{ object-fit: cover; object-position: 50% 38%; }
+
+.splitBandPanel{
+  background:
+    radial-gradient(700px 420px at 25% 0%, rgba(165,140,95,.20), transparent 62%),
+    linear-gradient(180deg, #2b3630 0%, #1c2621 100%);
+  color: rgba(255,255,255,.92);
+  display: flex;
+  align-items: center;
+}
+.splitBandPanelInner{
+  padding: clamp(22px, 3vw, 64px);
+  max-width: 560px;                 /* safe-zone внутри панели */
+}
+.splitBandKicker{
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .78;
+}
+.splitBandTitle{
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.05;
+  margin: 10px 0 10px;
+}
+.splitBandText{ opacity: .78; max-width: 60ch; }
+.splitBandForm{ margin-top: 18px; display:grid; gap:10px; }
+
+.inputDark{
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.12);
+  color: rgba(255,255,255,.92);
+}
+.inputDark::placeholder{ color: rgba(255,255,255,.55); }
+.btnLime{
+  background: #eef4c2;
+  color: rgba(25,19,17,.92);
+  border: 1px solid rgba(0,0,0,.06);
+}
+.splitBandNote{ margin-top: 10px; font-size: 12px; opacity: .72; line-height: 1.45; }
+
+@media (max-width: 980px){
+  .splitBandInner{ grid-template-columns: 1fr; }
+  .splitBandMedia{ min-height: 220px; }
+  .splitBandPanelInner{ max-width: none; }
+}
+/* ===== end base layout fix ===== */
+
+
+/* ===== HERO (Aligna-like) ===== */
+body { overflow-x: hidden; }
+
+/* чуть шире контейнер, меньше "воздуха" по бокам */
+.container{
+  max-width: 1320px;
+  padding-left: clamp(16px, 2.4vw, 34px);
+  padding-right: clamp(16px, 2.4vw, 34px);
+}
+
+.heroA{
+  position: relative;
+  padding: 120px 0 64px;
+  min-height: calc(100svh - 88px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.heroA::before{
+  content:"";
+  position:absolute;
+  inset:-20%;
+  pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 65% 30%, rgba(0,0,0,.08), transparent 60%),
+    radial-gradient(780px 520px at 25% 15%, rgba(0,0,0,.05), transparent 65%);
+  opacity:.65;
+}
+
+.heroA__grid{
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(18px, 3.5vw, 70px);
+  align-items: center;
+}
+
+.heroA__left{ max-width: 640px; }
+
+.heroA__eyebrow{
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(25,19,17,.55);
+  margin-bottom: 14px;
+}
+
+.heroA__title{
+  font-size: clamp(40px, 4.4vw, 76px);
+  line-height: .95;
+  margin: 0;
+}
+
+.heroA__title em{ font-style: italic; }
+
+.heroA__lead{
+  margin-top: 18px;
+  max-width: 48ch;
+  color: rgba(25,19,17,.70);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.heroA__actions{
+  margin-top: 26px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Правая часть: круг-картинка, который "уходит" вправо в фон */
+.heroA__media{
+  position: relative;
+  min-height: min(520px, 62vh);
+}
+
+.heroA__circle{
+  position: absolute;
+  right: clamp(-220px, -12vw, -90px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(780px, 62vw, 82vh);
+  height: min(780px, 62vw, 82vh);
+  border-radius: 9999px;
+  overflow: hidden;
+  box-shadow: 0 40px 120px rgba(0,0,0,.16);
+  border: 1px solid rgba(25,19,17,.12);
+  background: rgba(255,255,255,.35);
+}
+
+.heroA__img{
+  object-fit: cover;
+  object-position: 55% 18%;
+  transform: scale(1.02);
+}
+
+/* Мобилка/планшет: круг становится по центру, без сильного "ухода" вправо */
+@media (max-width: 980px){
+  .heroA{
+    padding: 96px 0 44px;
+    min-height: auto;
+  }
+  .heroA__grid{
+    grid-template-columns: 1fr;
+  }
+  .heroA__media{
+    min-height: 0;
+    margin-top: 22px;
+  }
+  .heroA__circle{
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    width: min(92vw, 540px);
+    height: min(92vw, 540px);
+    margin-left: auto;
+  }
+}
+
+/* HERO ALIGN A: START */
+.heroA{
+  position: relative;
+  padding: 124px 0 72px;
+  overflow: hidden;
+}
+
+.heroA::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(700px 460px at 55% 35%, rgba(0,0,0,.06), transparent 60%),
+    radial-gradient(560px 380px at 20% 20%, rgba(0,0,0,.035), transparent 60%);
+  pointer-events:none;
+}
+
+.heroA_container{
+  width: min(1320px, calc(100% - 96px));
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.heroA_grid{
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: clamp(24px, 4vw, 72px);
+  align-items: center;
+  min-height: min(72svh, 720px);
+}
+
+.heroA_text{
+  position: relative;
+  z-index: 3; /* всегда поверх фото */
+  max-width: 640px;
+}
+
+.heroA_kicker{
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: 12px;
+  color: rgba(35,28,25,.55);
+  margin-bottom: 16px;
+}
+
+.heroA_title{
+  font-size: clamp(44px, 5.2vw, 78px);
+  line-height: .95;
+  font-weight: 600;
+  color: #2f2b28;
+  margin: 0;
+}
+
+.heroA_title em{
+  font-style: italic;
+  font-weight: 500;
+}
+
+.heroA_lead{
+  margin-top: 18px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(35,28,25,.72);
+  max-width: 52ch;
+}
+
+.heroA_actions{
+  display:flex;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.heroA_media{
+  position: relative;
+  height: clamp(520px, 70svh, 760px);
+  z-index: 1;
+}
+
+/* Большой круг, который УХОДИТ ВПРАВО за край экрана (как в Aligna) */
+.heroA_circle{
+  position: absolute;
+  top: 50%;
+  right: calc(-1 * clamp(260px, 16vw, 460px));
+  transform: translateY(-50%);
+  width: clamp(740px, 78svh, 1020px);
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px;
+  overflow: hidden;
+  box-shadow: 0 28px 80px rgba(0,0,0,.14);
+  background: rgba(255,255,255,.25);
+  pointer-events: none;
+}
+
+.heroA_circleInner{
+  position: relative;     /* нужно для Image fill */
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+/* На всякий случай “перебиваем” любые старые правила .heroA img */
+.heroA .heroA_circleInner img{
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.heroA_img{
+  object-fit: cover;
+  object-position: 52% 30%;
+  transform: scale(1.02);
+}
+
+/* Адаптив */
+@media (max-width: 980px){
+  .heroA{ padding: 96px 0 44px; }
+  .heroA_container{ width: min(720px, calc(100% - 40px)); }
+  .heroA_grid{ grid-template-columns: 1fr; min-height: auto; }
+  .heroA_media{ height: min(62svh, 520px); }
+  .heroA_circle{
+    right: calc(-1 * clamp(80px, 10vw, 140px));
+    width: min(92vw, 640px);
+  }
+}
+
+@media (max-width: 520px){
+  .heroA_title{ font-size: 40px; }
+}
+/* HERO ALIGN A: END */
+
+/* HEROA-ALIGNA-RECT START */
+/* чуть шире, чтобы меньше “воздуха” сбоку как у Aligna */
+.nav .container,
+.heroA .container{
+  max-width: 1340px;
+}
+
+/* hero как у Aligna: текст слева в контейнере, картинка справа absolute */
+.heroA{
+  position: relative;
+  overflow: hidden;
+}
+
+.heroA_container{
+  position: relative;
+  z-index: 2;
+  padding-top: clamp(140px, 16vh, 220px);
+  padding-bottom: clamp(70px, 10vh, 130px);
+}
+
+.heroA_left{
+  max-width: 580px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.heroA_kicker{
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: .7;
+}
+
+.heroA_title{
+  margin: 0;
+  line-height: .95;
+  letter-spacing: -0.02em;
+  font-size: clamp(44px, 5.2vw, 86px);
+}
+.heroA_title em{ font-style: italic; font-weight: inherit; }
+
+.heroA_lead{
+  margin: 0;
+  max-width: 52ch;
+  font-size: 16px;
+  line-height: 1.65;
+  opacity: .78;
+}
+
+.heroA_actions{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+/* главное: НЕ круг, а “уходящий вправо” прямоугольник со скруглением слева */
+.heroA_imageWrap{
+  z-index: 1;
+  position: absolute;
+  inset: 0 0 0 auto;              /* top right bottom left(auto) */
+  width: min(52vw, 850px);
+  height: 100%;
+  overflow: hidden;
+  border-top-left-radius: 600px;
+  border-bottom-left-radius: 600px;
+}
+
+/* мягкая подкладка для читабельности (как у Aligna ощущение) */
+.heroA_imageWrap::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background: linear-gradient(90deg,
+    rgba(245,243,234,.95) 0%,
+    rgba(245,243,234,.65) 22%,
+    rgba(245,243,234,0) 52%
+  );
+}
+
+/* next/image fill -> img внутри */
+.heroA_imageWrap img{
+  object-fit: cover;
+  object-position: 70% 50%;
+  transform: scale(1.06);
+}
+
+/* mobile: картинка становится блоком ниже, как у Aligna (right:-15px) */
+@media (max-width: 980px){
+  .heroA_container{
+    padding-top: 110px;
+    padding-bottom: 40px;
+  }
+  .heroA_imageWrap{
+    position: relative;
+    inset: auto;
+    width: calc(100% + 15px);
+    height: 550px;
+    right: -15px;
+    margin-top: 26px;
+    border-top-left-radius: 600px;
+    border-bottom-left-radius: 0;
+  }
+  .heroA_imageWrap::after{
+    background: linear-gradient(180deg,
+      rgba(245,243,234,.0) 0%,
+      rgba(245,243,234,.0) 60%,
+      rgba(245,243,234,.0) 100%
+    );
+  }
+}
+/* HEROA-ALIGNA-RECT END */

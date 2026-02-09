@@ -1,0 +1,51 @@
+﻿"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+type Props = {
+  children: React.ReactNode;
+  className?: string;
+  as?: any;
+  delay?: number;
+};
+
+export default function Reveal({ children, className = "", as: Tag = "div", delay = 0 }: Props) {
+  const ref = useRef<HTMLElement | null>(null);
+  const [on, setOn] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            setOn(true);
+            io.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -10% 0px" }
+    );
+
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <Tag
+      ref={ref as any}
+      className={className}
+      style={{
+        opacity: on ? 1 : 0,
+        transform: on ? "translateY(0px)" : "translateY(18px)",
+        transition: `opacity 700ms ease ${delay}ms, transform 900ms cubic-bezier(.2,.8,.2,1) ${delay}ms`,
+        willChange: "opacity, transform",
+      }}
+    >
+      {children}
+    </Tag>
+  );
+}

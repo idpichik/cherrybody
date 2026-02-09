@@ -1,0 +1,62 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+
+type Props<T extends keyof JSX.IntrinsicElements> = {
+  as?: T;
+  className?: string;
+  delay?: number; // ms
+  once?: boolean;
+  children: React.ReactNode;
+} & Omit<React.ComponentPropsWithoutRef<T>, "as" | "children" | "className">;
+
+export default function Reveal<T extends keyof JSX.IntrinsicElements = "div">({
+  as,
+  className = "",
+  delay = 0,
+  once = true,
+  children,
+  ...rest
+}: Props<T>) {
+  const Tag = (as ?? "div") as any;
+  const ref = useRef<HTMLElement | null>(null);
+  const [inView, setInView] = useState(false);
+
+  const { style, ...restProps } = rest as any;
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    if (inView && once) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const e = entries[0];
+        if (e.isIntersecting) {
+          setInView(true);
+          if (once) io.disconnect();
+        } else if (!once) {
+          setInView(false);
+        }
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -10% 0px" }
+    );
+
+    io.observe(el);
+    return () => io.disconnect();
+  }, [inView, once]);
+
+  const mergedStyle = { ...(style ?? {}), ["--reveal-delay" as any]: `${delay}ms` };
+
+  return (
+    <Tag
+      ref={ref as any}
+      className={`reveal ${inView ? "is-in" : ""} ${className}`.trim()}
+      style={mergedStyle}
+      {...restProps}
+    >
+      {children}
+    </Tag>
+  );
+}

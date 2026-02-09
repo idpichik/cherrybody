@@ -1,0 +1,40 @@
+﻿import Image from "next/image";
+
+export default function SplitCta() {
+  return (
+    <div className="splitCta">
+      <div className="splitCtaInner">
+        <div className="splitCtaMedia" aria-hidden="true">
+          <Image
+            src="/media/hero.png"
+            alt=""
+            fill
+            sizes="(max-width: 980px) 100vw, 55vw"
+            className="splitCtaImg"
+          />
+        </div>
+
+        <div className="splitCtaPanel">
+          <div className="splitCtaPanelInner">
+            <div className="splitCtaKicker">готовы начать спокойно?</div>
+            <div className="splitCtaTitle">Один шаг — и вы уже в процессе</div>
+            <div className="splitCtaText">
+              Фон — во всю ширину, а текст и поля — в “безопасной” зоне, как у Aligna. Позже подключим реальную отправку.
+            </div>
+
+            <div className="splitCtaForm">
+              <input className="input inputDark" placeholder="Ваше имя" />
+              <input className="input inputDark" placeholder="Telegram / WhatsApp / Email" />
+              <input className="input inputDark" placeholder="Выберите путь (пока заглушка)" />
+              <button className="btn btnLime" type="button">Оставить заявку (заглушка)</button>
+            </div>
+
+            <div className="splitCtaNote">
+              Можно купить сразу или сначала оставить заявку — поможем разобраться.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,47 @@
+﻿import Image from "next/image";
+
+export default function SplitCta() {
+  return (
+    <div className="bleed">
+      <div className="bleedInner">
+        <div className="splitCta">
+          <div className="splitImg">
+            <Image
+              src="/media/hero.png"
+              alt="Атмосфера"
+              fill
+              priority={false}
+              sizes="(max-width: 980px) 100vw, 52vw"
+              style={{ objectFit: "cover", objectPosition: "50% 35%" }}
+            />
+          </div>
+
+          <div className="splitPanel">
+            <div className="splitKicker">ГОТОВЫ НАЧАТЬ СПОКОЙНО?</div>
+            <div className="splitTitle">
+              Один шаг — и вы уже в процессе
+            </div>
+            <div className="splitText">
+              Как в Aligna: крупный визуал, затем понятный CTA. Сейчас это визуальная форма — без отправки.
+            </div>
+
+            <div className="splitForm">
+              <input className="darkInput" placeholder="Ваше имя" />
+              <input className="darkInput" placeholder="Telegram / WhatsApp / Email" />
+              <select className="darkInput">
+                <option>Выберите путь</option>
+                <option>Купить сразу</option>
+                <option>Сначала оставить заявку</option>
+              </select>
+              <button className="darkBtn">Оставить заявку (заглушка)</button>
+            </div>
+
+            <div className="splitHint">
+              Можно купить сразу или сначала оставить заявку — подключим отправку позже.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

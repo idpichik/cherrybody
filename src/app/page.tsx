@@ -1,65 +1,350 @@
 import Image from "next/image";
+import Reveal from "@/components/Reveal";
+import SplitCta from "@/components/SplitCta";
 
-export default function Home() {
+export default function Page() {
+  const how = [
+    { t: "Запрос", d: "Уточняем вашу цель и текущую ситуацию — без давления и «магических обещаний»." },
+    { t: "Практики", d: "Телесная работа, осанка, мягкие упражнения — в комфортном темпе." },
+    { t: "Привычки", d: "Закрепляем результат в ритме вашей жизни: простые шаги и поддержка." },
+  ];
+
+  const results = [
+    { t: "Внешний вид", d: "Больше «собранности» и гармонии пропорций, мягкая эстетика тела." },
+    { t: "Осанка", d: "Тело держится иначе: раскрываются плечи, меняется силуэт." },
+    { t: "Самочувствие", d: "Больше уверенности, спокойствия и связи с телом — без насилия над собой." },
+  ];
+
+  const faq = [
+    { q: "Это точно без операций и «жёстких» методов?", a: "Да. Подход бережный: осанка, практика, привычки. Система вместо обещаний." },
+    { q: "Сколько длится курс?", a: "База — 8 недель. Дальше подставим точные детали из ваших материалов." },
+    { q: "Если мне не всё понятно — можно сначала оставить заявку?", a: "Да. Можно купить сразу или оставить заявку — поможем разобраться." },
+  ];
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div>
+      <header className="nav">
+        <div className="container containerWide navInner">
+          <a className="brand" href="#top">
+            <span className="brandMark" aria-hidden="true" />
+            CherryBody
+          </a>
+
+          <nav className="navLinks" aria-label="Навигация">
+            <a href="#how">Как это работает</a>
+            <a href="#result">Что вы получите</a>
+            <a href="#tariff">Тариф</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+
+          <div className="navCtas">
+            <a className="btn btnGhost" href="#lead">Оставить заявку</a>
+            <a className="btn btnPrimary" href="#tariff">Купить</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="top">
+
+{/* HERO (Aligna-like) */}
+{/* HERO (Aligna-like) */}
+<section className="heroA heroA--aligna" id="top">
+  <div className="heroA_blick" aria-hidden="true" />
+  <div className="container containerWide heroA_container">
+    <div className="heroA_banner">
+      <div className="heroA_left">
+        <div className="heroA_titleWrap">
+          <div className="heroA_kicker">ГРУДЬ БЕЗ ПЛАСТИКИ</div>
+
+          <h1 className="heroA_title">
+            Естественная работа
+            <br />
+            с формой и состоянием груди — <em>без операций</em>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+        </div>
+
+        <div className="heroA_textWrap">
+          <p className="heroA_lead">
+            Комплексный бережный подход к телу и привычкам: осанка, телесные практики и поддержка в вашем темпе.
           </p>
+
+          <div className="heroA_actions">
+            <a className="heroA_primary" href="#tariff">
+              Купить курс
+              <span className="heroA_primaryCircle" aria-hidden="true">→</span>
+            </a>
+
+            <a className="heroA_secondary" href="#how">
+              Как это работает
+              <span className="heroA_secondaryCircle" aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+      </div>
+
+      <div className="heroA_imageWrap" aria-hidden="true">
+        <Image
+          src="/media/hero.png"
+          alt=""
+          fill
+          priority
+          sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 915px"
+          className="heroA_img"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<Reveal as="section" id="how" className="section" delay={80}>
+          <div className="container">
+            <div className="sectionHead">
+              <h2 className="h2">Как это работает</h2>
+              <div className="sectionSub">Выясняем цель → даём практики → закрепляем привычками. Понятно, спокойно, структурно.</div>
+            </div>
+
+            <div className="panel">
+              <div className="grid3">
+                {how.map((x) => (
+                  <div key={x.t} className="card">
+                    <div className="iconDot" aria-hidden="true" />
+                    <h3 className="cardTitle">{x.t}</h3>
+                    <p className="cardText">{x.d}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* RESULTS */}
+        <Reveal as="section" id="result" className="section" delay={110}>
+          <div className="container">
+            <div className="sectionHead">
+              <h2 className="h2">Что вы получите</h2>
+              <div className="sectionSub">Лёгкость, доверие, эстетика и конкретика — без «перегруза».</div>
+            </div>
+
+            <div className="grid3">
+              {results.map((x) => (
+                <div key={x.t} className="card">
+                  <div className="iconDot" aria-hidden="true" />
+                  <h3 className="cardTitle">{x.t}</h3>
+                  <p className="cardText">{x.d}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
+        {/* QUOTE + PRICE */}
+        <Reveal as="section" className="section" delay={140}>
+          <div className="container">
+            <div className="quoteGrid panel">
+              <div>
+                <p className="quote">
+                  “Премиальность — это когда всё ощущается спокойно и дорого: шрифт, воздух, логика и один понятный следующий шаг.”
+                </p>
+                <div className="quoteHint">
+                  Следующий шаг у нас — либо покупка, либо заявка. Это и есть правильная продающая логика.
+                </div>
+              </div>
+
+              <div className="priceBox">
+                <p className="priceBig">35&nbsp;000&nbsp;₽</p>
+                <p className="priceMeta">Тариф: <b>«Путь к роскошной груди»</b></p>
+                <p className="priceMeta">Один тариф. Можно купить сразу или сначала оставить заявку.</p>
+                <div className="priceActions">
+                  <a className="btn btnPrimary" href="#tariff">Купить</a>
+                  <a className="btn btnGhost" href="#lead">Оставить заявку</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* MARQUEE */}
+        <Reveal as="div" className="marquee" aria-hidden="true" delay={120}>
+          <div className="marqueeInner">
+            <span className="marqueeItem">Естественная форма</span><span className="star" />
+            <span className="marqueeItem">Осанка и телесность</span><span className="star" />
+            <span className="marqueeItem">Мягкий подход</span><span className="star" />
+            <span className="marqueeItem">Естественная форма</span><span className="star" />
+            <span className="marqueeItem">Осанка и телесность</span><span className="star" />
+            <span className="marqueeItem">Мягкий подход</span><span className="star" />
+          </div>
+        </Reveal>
+
+        {/* ATMOSPHERE */}
+        <Reveal as="section" className="section" delay={140}>
+          <div className="container">
+            <div className="sectionHead">
+              <h2 className="h2">Атмосфера</h2>
+              <div className="sectionSub">Пока используем одну фотографию, позже подставим реальные кадры/видео.</div>
+            </div>
+          </div>
+
+          <div className="bleed">
+            <div className="galleryWide">
+              <div className="galleryGrid">
+                {[
+                  { pos: "50% 20%" },
+                  { pos: "60% 35%" },
+                  { pos: "45% 55%" },
+                ].map((x, i) => (
+                  <Reveal key={i} as="div" className="frame" delay={i * 90}>
+                    <Image
+                      src="/media/hero.png"
+                      alt="Фото"
+                      fill
+                      sizes="(max-width: 980px) 92vw, 30vw"
+                      style={{ objectFit: "cover", objectPosition: x.pos }}
+                    />
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* NEW: Aligna-style split dark block */}
+        <Reveal as="section" className="section" delay={160}>
+          <SplitCta />
+        </Reveal>
+
+        {/* REVIEWS */}
+        <Reveal as="section" id="reviews" className="section" delay={170}>
+          <div className="container">
+            <div className="sectionHead">
+              <h2 className="h2">Отзывы</h2>
+              <div className="sectionSub">Здесь позже подставим реальные отзывы. Сейчас — форма и ритм секции.</div>
+            </div>
+
+            <div className="noteGrid">
+              {[
+                { t: "Стало легче держать осанку, и ощущение тела — совсем другое.", n: "Алина", r: "28 лет" },
+                { t: "Очень мягко. Без надрыва — но эффект заметный.", n: "Мария", r: "31 год" },
+                { t: "Появилось больше уверенности и «собранности» в силуэте.", n: "Екатерина", r: "26 лет" },
+              ].map((x, i) => (
+                <Reveal key={x.n} as="div" className="note" delay={i * 90}>
+                  <p className="noteText">“{x.t}”</p>
+                  <div className="noteMeta">{x.n}</div>
+                  <div className="noteRole">{x.r}</div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
+        {/* TARIFF */}
+        <Reveal as="section" id="tariff" className="section" delay={160}>
+          <div className="container">
+            <div className="sectionHead">
+              <h2 className="h2">Тариф</h2>
+              <div className="sectionSub">Дальше сюда просто подставим твои готовые тексты/описания/что входит.</div>
+            </div>
+
+            <div className="panel">
+              <div className="grid3">
+                <div className="card">
+                  <div className="iconDot" aria-hidden="true" />
+                  <h3 className="cardTitle">Путь к роскошной груди</h3>
+                  <p className="cardText">8 недель. Доступ к материалам на сайте. Практики + привычки + структура.</p>
+                </div>
+
+                <div className="card">
+                  <div className="iconDot" aria-hidden="true" />
+                  <h3 className="cardTitle">Стоимость</h3>
+                  <p className="cardText">
+                    <b style={{ fontSize: 20 }}>35&nbsp;000&nbsp;₽</b><br />
+                    Можно оплатить сразу. Если есть вопросы — оставь заявку.
+                  </p>
+                </div>
+
+                <div className="card">
+                  <div className="iconDot" aria-hidden="true" />
+                  <h3 className="cardTitle">Следующий шаг</h3>
+                  <div style={{ display: "grid", gap: 10, marginTop: 10 }}>
+                    <a className="btn btnPrimary" href="#lead" style={{ width: "100%" }}>Оставить заявку</a>
+                    <a className="btn btnGhost" href="#lead" style={{ width: "100%" }}>Купить (пока заглушка)</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* FAQ */}
+        <Reveal as="section" id="faq" className="section" delay={130}>
+          <div className="container">
+            <div className="sectionHead">
+              <h2 className="h2">FAQ</h2>
+              <div className="sectionSub">Коротко и по делу — как у “дорогих” лендингов.</div>
+            </div>
+
+            <div className="faq">
+              {faq.map((x) => (
+                <details key={x.q}>
+                  <summary>{x.q}</summary>
+                  <p>{x.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+
+        {/* LEAD */}
+        <Reveal as="section" id="lead" className="section" delay={120}>
+          <div className="container">
+            <div className="panel">
+              <div className="sectionHead">
+                <h2 className="h2">Оставить заявку</h2>
+                <div className="sectionSub">Пока визуальная форма (без отправки). Подключим позже Telegram/почту/CRM.</div>
+              </div>
+
+              <div className="grid3">
+                <div className="card">
+                  <h3 className="fieldTitle">Имя</h3>
+                  <input className="input" placeholder="Ваше имя" />
+                </div>
+
+                <div className="card">
+                  <h3 className="fieldTitle">Контакт</h3>
+                  <input className="input" placeholder="Telegram / WhatsApp / Email" />
+                </div>
+
+                <div className="card">
+                  <h3 className="fieldTitle">Отправить</h3>
+                  <button className="btn btnPrimary" style={{ width: "100%" }}>Отправить заявку (заглушка)</button>
+                  <div style={{ color: "rgba(25,19,17,.55)", fontSize: 12, marginTop: 10, lineHeight: 1.5 }}>
+                    Реальную отправку добавим на следующем шаге.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
       </main>
+
+      <footer className="footerDark">
+        <div className="container">
+          <div className="footerDarkTop">
+            <div className="footerDarkLogo">CherryBody</div>
+            <nav className="footerDarkNav" aria-label="Footer">
+              <a href="#how">Как это работает</a>
+              <a href="#result">Что вы получите</a>
+              <a href="#tariff">Тариф</a>
+              <a href="#faq">FAQ</a>
+              <a href="#lead">Заявка</a>
+            </nav>
+          </div>
+
+          <div className="footerDarkMeta">
+            <div>© CherryBody</div>
+            <div>Грудь без пластики • мягкий подход</div>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
