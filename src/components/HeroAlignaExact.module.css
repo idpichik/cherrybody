@@ -1,0 +1,298 @@
+.hero{
+  --primary: #3e4939;
+  --hover-green: #547f69;
+  --light-yellow: #fcffd8;
+  --bg-light: #fbfbf9;
+  --white: #ffffff;
+
+  color: var(--primary);
+  background: var(--bg-light);
+  min-height: 100svh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* =========================
+   NAVBAR (Aligna numbers)
+========================= */
+.navbar{
+  background-color: transparent;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  display: flex;
+  position: fixed;
+  inset: 0% 0% auto;
+  z-index: 20;
+}
+
+.navContainer{
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 15px;
+  padding-right: 15px;
+  display: flex;
+}
+
+.brand{
+  text-decoration: none;
+  color: var(--primary);
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.navMenu{
+  display: flex;
+  align-items: center;
+  margin-left: 28px;
+}
+
+.navLink{
+  color: var(--primary);
+  letter-spacing: .7px;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 50px;
+  transition-duration: .3s;
+}
+
+.navLink:hover{
+  color: var(--primary);
+  background: rgba(62,73,57,0.06);
+}
+
+.navButtons{
+  grid-column-gap: 20px;
+  grid-row-gap: 20px;
+  margin-left: auto;
+  display: flex;
+  position: relative;
+  align-items: center;
+}
+
+.phoneLink{
+  justify-content: flex-start;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  text-decoration: none;
+  color: var(--primary);
+}
+
+.phoneLink:hover{
+  color: var(--hover-green);
+}
+
+/* Primary button (Aligna numbers) */
+.primaryButton{
+  grid-column-gap: 12px;
+  grid-row-gap: 12px;
+  background-color: var(--primary);
+  color: var(--white);
+  text-align: center;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+  border-radius: 50px;
+  justify-content: center;
+  align-items: center;
+  padding: 2px 2px 2px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  position: relative;
+  text-decoration: none;
+  transition-duration: .3s;
+}
+
+.primaryButton:hover{
+  background-color: var(--hover-green);
+  color: var(--white);
+}
+
+.primaryButtonYellow{
+  background-color: var(--light-yellow);
+  color: var(--primary);
+}
+
+.primaryButtonYellow:hover{
+  background-color: #f4f7c7;
+  color: var(--primary);
+}
+
+.buttonCircle{
+  background-color: var(--white);
+  border-radius: 41px;
+  justify-content: center;
+  align-items: center;
+  width: 41px;
+  height: 41px;
+  display: flex;
+}
+
+.star{
+  font-size: 18px;
+  line-height: 1;
+  transform: translateY(-0.5px);
+}
+
+/* =========================
+   HERO LAYOUT (Aligna numbers)
+========================= */
+.banner{
+  position: relative;
+  width: 100%;
+}
+
+.container{
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.bannerRow{
+  display: flex;
+}
+
+.left{
+  grid-column-gap: 20px;
+  grid-row-gap: 20px;
+  flex-flow: column;
+  flex: 1;
+  max-width: 580px;
+  padding-top: 200px;
+  padding-bottom: 80px;
+  display: flex;
+  position: relative;
+  z-index: 2;
+}
+
+.titleWrap{
+  grid-column-gap: 40px;
+  grid-row-gap: 40px;
+  flex-flow: column;
+  display: flex;
+}
+
+.label{
+  letter-spacing: .48px;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 12px;
+  opacity: .7;
+}
+
+.h1{
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.2em;
+  letter-spacing: -0.02em;
+  font-size: clamp(72px, 6vw, 96px);
+}
+
+.h1 em{
+  font-style: italic;
+}
+
+.textWrap{
+  grid-column-gap: 40px;
+  grid-row-gap: 40px;
+  flex-flow: column;
+  max-width: 810px;
+  display: flex;
+}
+
+.paragraph{
+  color: var(--primary);
+  margin: 0;
+  font-weight: 300;
+  line-height: 1.5em;
+  font-size: 20px;
+  max-width: 520px;
+}
+
+.buttons{
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.iconButton{
+  grid-column-gap: 8px;
+  grid-row-gap: 8px;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4em;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--primary);
+  transition: gap .2s ease, color .2s ease;
+}
+
+.iconButton:hover{
+  grid-column-gap: 16px;
+  grid-row-gap: 16px;
+  color: var(--hover-green);
+}
+
+.iconArrow{
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* RIGHT IMAGE (exact Aligna logic)
+   - flush to viewport right
+   - ONLY border-bottom-left-radius (NOT top-left)
+*/
+.imageWrap{
+  z-index: 1;
+  border-bottom-left-radius: clamp(500px, 45vw, 600px);
+  width: clamp(380px, 35vw, 600px);
+  height: 100%;
+  position: absolute;
+  inset: 0% 0% 0% auto;
+  overflow: hidden;
+}
+
+.bannerImage{
+  object-fit: cover;
+  object-position: 70% 50%;
+  width: 100%;
+  height: 110% !important;
+  top: -5% !important;
+}
+
+/* Basic mobile fallback (не вылизываем, фокус на desktop) */
+@media (max-width: 991px){
+  .navbar{
+    position: sticky;
+  }
+  .left{
+    padding-top: 120px;
+  }
+  .imageWrap{
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 420px;
+    border-bottom-left-radius: 0;
+    margin-top: 20px;
+  }
+}

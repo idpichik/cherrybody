@@ -2,6 +2,8 @@ import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import SplitCta from "@/components/SplitCta";
 
+import HeroAlignaExact from "@/components/HeroAlignaExact";
+
 export default function Page() {
   const how = [
     { t: "Запрос", d: "Уточняем вашу цель и текущую ситуацию — без давления и «магических обещаний»." },
@@ -23,78 +25,11 @@ export default function Page() {
 
   return (
     <div>
-      <header className="nav">
-        <div className="container containerWide navInner">
-          <a className="brand" href="#top">
-            <span className="brandMark" aria-hidden="true" />
-            CherryBody
-          </a>
-
-          <nav className="navLinks" aria-label="Навигация">
-            <a href="#how">Как это работает</a>
-            <a href="#result">Что вы получите</a>
-            <a href="#tariff">Тариф</a>
-            <a href="#faq">FAQ</a>
-          </nav>
-
-          <div className="navCtas">
-            <a className="btn btnGhost" href="#lead">Оставить заявку</a>
-            <a className="btn btnPrimary" href="#tariff">Купить</a>
-          </div>
-        </div>
-      </header>
-
-      <main id="top">
+      <main>
 
 {/* HERO (Aligna-like) */}
 {/* HERO (Aligna-like) */}
-<section className="heroA heroA--aligna" id="top">
-  <div className="heroA_blick" aria-hidden="true" />
-  <div className="container containerWide heroA_container">
-    <div className="heroA_banner">
-      <div className="heroA_left">
-        <div className="heroA_titleWrap">
-          <div className="heroA_kicker">ГРУДЬ БЕЗ ПЛАСТИКИ</div>
-
-          <h1 className="heroA_title">
-            Естественная работа
-            <br />
-            с формой и состоянием груди — <em>без операций</em>
-          </h1>
-        </div>
-
-        <div className="heroA_textWrap">
-          <p className="heroA_lead">
-            Комплексный бережный подход к телу и привычкам: осанка, телесные практики и поддержка в вашем темпе.
-          </p>
-
-          <div className="heroA_actions">
-            <a className="heroA_primary" href="#tariff">
-              Купить курс
-              <span className="heroA_primaryCircle" aria-hidden="true">→</span>
-            </a>
-
-            <a className="heroA_secondary" href="#how">
-              Как это работает
-              <span className="heroA_secondaryCircle" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div className="heroA_imageWrap" aria-hidden="true">
-        <Image
-          src="/media/hero.png"
-          alt=""
-          fill
-          priority
-          sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 915px"
-          className="heroA_img"
-        />
-      </div>
-    </div>
-  </div>
-</section>
+<HeroAlignaExact />
 
 <Reveal as="section" id="how" className="section" delay={80}>
           <div className="container">
