@@ -1,106 +1,71 @@
-import Image from "next/image";
 import styles from "./HeroAlignaExact.module.css";
-import { Inter, Prata } from "next/font/google";
-
-const inter = Inter({
-  subsets: ["latin", "cyrillic"],
-  weight: ["300", "400", "500", "600"],
-  display: "swap",
-});
-
-const prata = Prata({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400"],
-  display: "swap",
-});
 
 export default function HeroAlignaExact() {
   return (
-    <section className={`${styles.hero} ${inter.className}`} id="top">
-      {/* Fixed top nav (Aligna-like) */}
+    <section className={styles.hero} aria-label="Hero">
       <header className={styles.navbar}>
         <div className={styles.navContainer}>
-          <a className={`${styles.brand} ${prata.className}`} href="#top" aria-label="CherryBody">
-            CherryBody
-          </a>
-
-          <nav className={styles.navMenu} aria-label="Основная навигация">
-            <a className={styles.navLink} href="#how">
-              Как это работает
-            </a>
-            <a className={styles.navLink} href="#benefits">
-              Что вы получите
-            </a>
-            <a className={styles.navLink} href="#tariff">
-              Тариф
-            </a>
-            <a className={styles.navLink} href="#faq">
-              FAQ
-            </a>
-          </nav>
-
-          <div className={styles.navButtons}>
-            <a className={styles.phoneLink} href="#form">
-              Оставить заявку
+          <div className={styles.navLeft}>
+            <a className={styles.brand} href="#top" aria-label="CherryBody">
+              CherryBody
             </a>
 
-            <a className={`${styles.primaryButton} ${styles.primaryButtonYellow}`} href="#tariff">
-              Купить
-              <span className={styles.buttonCircle} aria-hidden="true">
-                <span className={styles.star}>★</span>
+            <nav className={styles.navLinks} aria-label="Навигация">
+              <a className={styles.navLink} href="#how">КАК ЭТО РАБОТАЕТ</a>
+              <a className={styles.navLink} href="#result">ЧТО ВЫ ПОЛУЧИТЕ</a>
+              <a className={styles.navLink} href="#tariff">ТАРИФ</a>
+              <a className={styles.navLink} href="#faq">FAQ</a>
+            </nav>
+          </div>
+
+          <div className={styles.navRight}>
+            <a className={styles.navTextLink} href="#lead">ОСТАВИТЬ ЗАЯВКУ</a>
+
+            <a className={styles.primaryButton} href="#tariff">
+              КУПИТЬ
+              <span className={styles.buttonArrowWrap} aria-hidden="true">
+                <span className={styles.buttonArrow}>→</span>
               </span>
             </a>
           </div>
         </div>
       </header>
 
-      {/* Banner */}
-      <div className={styles.banner}>
-        <div className={styles.container}>
-          <div className={styles.bannerRow}>
-            <div className={styles.left}>
-              <div className={styles.titleWrap}>
-                <div className={styles.label}>ГРУДЬ БЕЗ ПЛАСТИКИ</div>
+      <div id="top" className={styles.baseContainer}>
+        <div className={styles.banner}>
+          <div className={styles.left}>
+            <div className={styles.kicker}>ГРУДЬ БЕЗ ПЛАСТИКИ</div>
 
-                <h1 className={`${styles.h1} ${prata.className}`}>
-                  Естественная работа
-                  <br />
-                  с формой и состоянием груди — <em>без операций</em>
-                </h1>
-              </div>
+            <h1 className={styles.title}>
+              Естественная работа
+              <br />
+              с формой и состоянием
+              <br />
+              груди — <em>без операций</em>
+            </h1>
 
-              <div className={styles.textWrap}>
-                <p className={styles.paragraph}>
-                  Комплексный бережный подход к телу и привычкам: осанка, телесные практики и поддержка в вашем темпе.
-                </p>
+            <p className={styles.lead}>
+              Комплексный бережный подход к телу и привычкам: осанка, телесные практики
+              и поддержка в вашем темпе.
+            </p>
 
-                <div className={styles.buttons}>
-                  <a className={styles.primaryButton} href="#tariff">
-                    Купить курс
-                    <span className={styles.buttonCircle} aria-hidden="true">
-                      <span className={styles.star}>★</span>
-                    </span>
-                  </a>
+            <div className={styles.actions}>
+              <a className={styles.primaryButton} href="#tariff">
+                КУПИТЬ КУРС
+                <span className={styles.buttonArrowWrap} aria-hidden="true">
+                  <span className={styles.buttonArrow}>→</span>
+                </span>
+              </a>
 
-                  <a className={styles.iconButton} href="#how">
-                    Как это работает <span className={styles.iconArrow} aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
+              <a className={styles.secondaryLink} href="#how">
+                КАК ЭТО РАБОТАЕТ <span className={styles.secondaryArrow} aria-hidden="true">→</span>
+              </a>
             </div>
           </div>
-        </div>
 
-        {/* Right image (flush to viewport right) */}
-        <div className={styles.imageWrap} aria-hidden="true">
-          <Image
-            src="/media/hero.png"
-            alt=""
-            fill
-            priority
-            sizes="(min-width: 992px) 35vw, 100vw"
-            className={styles.bannerImage}
-          />
+          <div className={styles.imageWrap} aria-hidden="true">
+            <img className={styles.image} src="/media/hero.png" alt="" />
+          </div>
         </div>
       </div>
     </section>
