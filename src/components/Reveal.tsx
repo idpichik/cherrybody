@@ -2,20 +2,23 @@
 
 import React, { useEffect, useRef, useState } from "react";
 
-type Props<T extends keyof JSX.IntrinsicElements = "div"> = {
+type RevealProps<T extends React.ElementType = "div"> = {
   as?: T;
   className?: string;
   delay?: number;
   children: React.ReactNode;
-};
+} & Omit<React.ComponentPropsWithoutRef<T>, "as" | "children" | "className">;
 
-export default function Reveal<T extends keyof JSX.IntrinsicElements = "div">({
+export default function Reveal<T extends React.ElementType = "div">({
   as,
   className = "",
   delay = 0,
   children,
-}: Props<T>) {
-  const Tag = (as ?? "div") as any;
+  style,
+  ...rest
+}: RevealProps<T>) {
+  const Comp = (as ?? "div") as React.ElementType;
+
   const ref = useRef<HTMLElement | null>(null);
   const [show, setShow] = useState(false);
 
@@ -46,13 +49,19 @@ export default function Reveal<T extends keyof JSX.IntrinsicElements = "div">({
     return () => io.disconnect();
   }, []);
 
+  const mergedStyle = {
+    ...(style as React.CSSProperties),
+    ["--d" as any]: `${delay}ms`,
+  } as React.CSSProperties;
+
   return (
-    <Tag
+    <Comp
       ref={ref as any}
       className={`reveal ${show ? "is-in" : ""} ${className}`.trim()}
-      style={{ ["--d" as any]: `${delay}ms` }}
+      style={mergedStyle}
+      {...(rest as any)}
     >
       {children}
-    </Tag>
+    </Comp>
   );
 }
