@@ -27,11 +27,119 @@ export default function Page() {
     <div>
       <main>
 
-{/* HERO (Aligna-like) */}
-{/* HERO (Aligna-like) */}
-<HeroAlignaExact />
+        {/* HERO (Aligna-like) */}
+        <HeroAlignaExact />
 
-<Reveal as="section" id="how" className="section" delay={80}>
+        <Reveal as="section" className="featuresStrip" delay={60}>
+          <div className="featuresStripInner">
+            {[
+              {
+                icon: "🫶",
+                title: "CORE TRAINING",
+                text: "With certified instructors and a passion for holistic wellness.",
+              },
+              {
+                icon: "🥗",
+                title: "NUTRITION GUIDANCE",
+                text: "Receive personalized dietary advice tailored to your unique health goals.",
+              },
+              {
+                icon: "🎯",
+                title: "WEIGHT BALANCE",
+                text: "Achieve optimal weight balance through personalized fitness plans.",
+              },
+              {
+                icon: "🏋️",
+                title: "POSTURE CORRECTION",
+                text: "Enhance your well-being with exercises designed to improve your posture.",
+              },
+            ].map((item) => (
+              <article key={item.title} className="featureCard">
+                <div className="featureIcon" aria-hidden="true">
+                  {item.icon}
+                </div>
+                <h3 className="featureTitle">{item.title}</h3>
+                <p className="featureText">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </Reveal>
+
+        <Reveal as="section" className="philosophyBlock" delay={70}>
+          <div className="philosophyInner">
+            <div className="philosophyVisual" aria-hidden="true">
+              <Image
+                src="/media/about.png"
+                alt=""
+                fill
+                sizes="(max-width: 980px) 100vw, 420px"
+                className="philosophyImage"
+              />
+            </div>
+
+            <div className="philosophyContent">
+              <p className="philosophyKicker">НАША ФИЛОСОФИЯ</p>
+
+              <h2 className="philosophyTitle">
+                «Нам доверяют более
+                <span className="philosophyInlineGroup">
+                  <span className="miniAvatars" aria-hidden="true">
+                    <span className="miniAvatar miniAvatarA" />
+                    <span className="miniAvatar miniAvatarB" />
+                    <span className="miniAvatar miniAvatarC" />
+                  </span>
+                  <span className="philosophyAccent">30 000</span>
+                </span>
+                женщин». <span className="miniPill" aria-hidden="true" /> Алинья дарит осознанные движения и силу каждому.
+              </h2>
+
+              <a className="philosophyLink" href="#trainers">
+                НАЙДИТЕ СВОЕГО ТРЕНЕРА <span aria-hidden="true">⟶</span>
+              </a>
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal as="section" className="marqueeCta" delay={75}>
+          <div className="marqueeCtaInner">
+            <div className="marqueeCtaTrack" aria-hidden="true">
+              <div className="marqueeCtaRow">
+                <span>СВОЕ ТЕЛО</span>
+                <span className="marqueeCtaStar">✦</span>
+                <span>ВЫРОВНЯЙТЕ СПИНУ</span>
+                <span className="marqueeCtaStar">✦</span>
+                <span>СВОЕ ТЕЛО</span>
+                <span className="marqueeCtaStar">✦</span>
+                <span>ВЫРОВНЯЙТЕ СПИНУ</span>
+                <span className="marqueeCtaStar">✦</span>
+              </div>
+              <div className="marqueeCtaRow">
+                <span>СВОЕ ТЕЛО</span>
+                <span className="marqueeCtaStar">✦</span>
+                <span>ВЫРОВНЯЙТЕ СПИНУ</span>
+                <span className="marqueeCtaStar">✦</span>
+                <span>СВОЕ ТЕЛО</span>
+                <span className="marqueeCtaStar">✦</span>
+                <span>ВЫРОВНЯЙТЕ СПИНУ</span>
+                <span className="marqueeCtaStar">✦</span>
+              </div>
+            </div>
+
+            <p className="marqueeCtaText">
+              В Aligna мы верим в искусство осознанного движения. Наша студия предлагает спокойное пространство, где
+              тело и разум приходят в гармонию благодаря изящной, целенаправленной практике.
+            </p>
+
+            <a className="marqueeCtaButton" href="#classes">
+              ПРОСМОТРЕТЬ ВСЕ ЗАНЯТИЯ
+              <span className="marqueeCtaButtonIcon" aria-hidden="true">
+                ✦
+              </span>
+            </a>
+          </div>
+        </Reveal>
+
+        <Reveal as="section" id="how" className="section" delay={80}>
           <div className="container">
             <div className="sectionHead">
               <h2 className="h2">Как это работает</h2>

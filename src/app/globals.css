@@ -208,6 +208,255 @@ img{ max-width:100%; display:block; }
   filter: saturate(1.02) contrast(1.02);
 }
 
+
+.featuresStrip{
+  padding: 0;
+}
+
+.featuresStripInner{
+  max-width: 1920px;
+  margin: 0 auto;
+  background: #f8f8f6;
+  border-top: 1px solid rgba(45, 59, 50, .08);
+  border-bottom: 1px solid rgba(45, 59, 50, .08);
+  padding: clamp(34px, 4.4vw, 62px) clamp(28px, 7vw, 130px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2vw, 38px);
+}
+
+.featureCard{
+  text-align: center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.featureIcon{
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  background: #eceebe;
+  color: #6f7451;
+  display:grid;
+  place-items:center;
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.featureTitle{
+  margin: 0;
+  font-size: clamp(13px, .78vw, 15px);
+  line-height: 1.3;
+  letter-spacing: .06em;
+  font-weight: 700;
+  color: rgba(42, 57, 47, .9);
+}
+
+.featureText{
+  margin: 12px 0 0;
+  max-width: 38ch;
+  font-size: clamp(14px, .9vw, 18px);
+  line-height: 1.5;
+  color: rgba(45, 59, 50, .68);
+}
+
+
+.philosophyBlock{
+  padding: clamp(26px, 3.2vw, 48px) 0;
+}
+
+.philosophyInner{
+  max-width: 1920px;
+  margin: 0 auto;
+  background: #f7f7f4;
+  border-top: 1px solid rgba(41, 55, 45, .10);
+  border-bottom: 1px solid rgba(41, 55, 45, .10);
+  display: grid;
+  grid-template-columns: minmax(250px, 420px) minmax(0, 1fr);
+  gap: clamp(26px, 4vw, 78px);
+  align-items: center;
+  padding: clamp(24px, 2.8vw, 48px) clamp(28px, 5.2vw, 96px) clamp(24px, 2.8vw, 48px) clamp(16px, 2.8vw, 48px);
+}
+
+.philosophyVisual{
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-top-left-radius: 130px;
+  overflow: hidden;
+  background: #e5ddd5;
+}
+
+.philosophyImage{
+  object-fit: cover;
+  object-position: center;
+}
+
+.philosophyContent{
+  max-width: 980px;
+}
+
+.philosophyKicker{
+  margin: 0 0 clamp(16px, 2vw, 30px);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(46, 61, 51, .80);
+}
+
+.philosophyTitle{
+  margin: 0;
+  color: #3d4e40;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(44px, 4.5vw, 84px);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+.philosophyInlineGroup{
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 8px;
+}
+
+.miniAvatars{
+  display: inline-flex;
+  align-items: center;
+}
+
+.miniAvatar{
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+  border: 2px solid #f7f7f4;
+  background-image: url('/media/about.png');
+  background-size: cover;
+  display: inline-block;
+}
+
+.miniAvatar + .miniAvatar{
+  margin-left: -12px;
+}
+
+.miniAvatarA{ background-position: 20% 20%; }
+.miniAvatarB{ background-position: 50% 32%; }
+.miniAvatarC{ background-position: 80% 24%; }
+
+.philosophyAccent{
+  color: #8e8058;
+}
+
+.miniPill{
+  width: 126px;
+  height: 42px;
+  border-radius: 999px;
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 12px;
+  background-image: url('/media/about.png');
+  background-size: cover;
+  background-position: center 28%;
+}
+
+.philosophyLink{
+  margin-top: clamp(18px, 2.4vw, 40px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: .08em;
+  font-weight: 700;
+  color: rgba(46, 61, 51, .85);
+}
+
+
+.marqueeCta{
+  padding: 0;
+}
+
+.marqueeCtaInner{
+  max-width: 1920px;
+  margin: 0 auto;
+  background: #f5f6f2;
+  border-top: 1px solid rgba(45, 59, 50, .08);
+  border-bottom: 1px solid rgba(45, 59, 50, .08);
+  padding: clamp(26px, 3vw, 44px) 0 clamp(24px, 3vw, 40px);
+  overflow: hidden;
+}
+
+.marqueeCtaTrack{
+  display: flex;
+  width: max-content;
+  animation: marqueeMove 30s linear infinite;
+  margin-bottom: clamp(22px, 2.8vw, 38px);
+}
+
+.marqueeCtaRow{
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(30px, 3vw, 56px);
+  padding-right: clamp(30px, 3vw, 56px);
+  white-space: nowrap;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(56px, 7.2vw, 130px);
+  line-height: .9;
+  letter-spacing: .01em;
+  color: #3e4f41;
+}
+
+.marqueeCtaStar{
+  color: #a89a73;
+  font-size: .48em;
+  transform: translateY(-2px);
+}
+
+.marqueeCtaText{
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+  color: rgba(45, 59, 50, .8);
+  font-size: clamp(16px, 1.2vw, 34px);
+  line-height: 1.5;
+  padding: 0 20px;
+}
+
+.marqueeCtaButton{
+  margin: clamp(20px, 2.6vw, 34px) auto 0;
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 8px 8px 8px 22px;
+  border-radius: 999px;
+  background: #37493d;
+  color: #f8f9f6;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.marqueeCtaButtonIcon{
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: #eef0ec;
+  color: #3d4e40;
+  font-size: 15px;
+}
+
+@keyframes marqueeMove{
+  from{ transform: translateX(0); }
+  to{ transform: translateX(-50%); }
+}
+
 /* Sections */
 .section{ padding: 26px 0; }
 .sectionHead{
@@ -2968,4 +3217,62 @@ body { overflow-x: hidden; }
 /* на всякий случай: чтобы ничто не скругляло картинку внутри */
 .heroA.heroA--aligna .heroA_imageWrap :is(img, .heroA_img){
   border-radius: 0 !important;
+}
+
+
+@media (max-width: 980px){
+  .featuresStripInner{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 28px 20px;
+    gap: 22px 16px;
+  }
+}
+
+@media (max-width: 600px){
+  .featuresStripInner{
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 980px){
+  .philosophyInner{
+    grid-template-columns: 1fr;
+    padding: 24px 20px 28px;
+    gap: 22px;
+  }
+
+  .philosophyVisual{
+    max-width: 420px;
+    border-top-left-radius: 110px;
+  }
+
+  .philosophyTitle{
+    font-size: clamp(36px, 9vw, 58px);
+  }
+
+  .miniAvatar{
+    width: 42px;
+    height: 42px;
+  }
+
+  .miniPill{
+    width: 98px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 980px){
+  .marqueeCtaRow{
+    font-size: clamp(46px, 13vw, 80px);
+  }
+
+  .marqueeCtaTrack{
+    animation-duration: 24s;
+  }
+
+  .marqueeCtaButton{
+    font-size: 13px;
+    min-height: 48px;
+    padding-left: 16px;
+  }
 }
