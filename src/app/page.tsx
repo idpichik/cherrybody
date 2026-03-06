@@ -232,6 +232,62 @@ export default function Page() {
           </div>
         </Reveal>
 
+        <Reveal as="section" className="pricingShowcase" delay={79}>
+          <div className="pricingWrap">
+            <div className="pricingLeft">
+              <p className="pricingKicker">SIMPLE PLANS FOR EVERY LIFESTYLE</p>
+              <h2 className="pricingTitle">Choose a Plan That Supports Your Journey to Strength and Wellness</h2>
+
+              <div className="pricingGrid">
+                {[
+                  { name: "STARTER PLAN", desc: "(Perfect for beginners exploring Pilates basics)", inc: "Includes: 4 classes", price: "$49" },
+                  { name: "CORE PLAN", desc: "(Ideal for weekly sessions with flexibility)", inc: "Includes: 8 classes", price: "$99", popular: true },
+                  { name: "UNLIMITED PLAN", desc: "(Best for committed clients who train often)", inc: "Includes: 20+ classes", price: "$129" },
+                  { name: "PRIVATE PLAN", desc: "(One-on-one coaching tailored to your needs)", inc: "Includes: 4 private sessions", price: "$199" },
+                ].map((plan) => (
+                  <article key={plan.name} className="pricingCard">
+                    {plan.popular ? <div className="pricingPopular">MOST POPULAR</div> : null}
+                    <h3 className="pricingCardTitle">{plan.name}</h3>
+                    <p className="pricingDesc">{plan.desc}</p>
+                    <p className="pricingInc">{plan.inc}</p>
+                    <p className="pricingPrice">{plan.price}</p>
+                    <a className="pricingBuy" href="#lead">
+                      PURCHASE NOW <span aria-hidden="true">⟶</span>
+                    </a>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <aside className="pricingRight">
+              <a className="pricingPackagesBtn" href="#tariff">
+                VIEW ALL PACKAGES
+                <span aria-hidden="true">✦</span>
+              </a>
+
+              <div className="pricingVisualMain">
+                <Image
+                  src="/media/about.png"
+                  alt="Instructor"
+                  fill
+                  sizes="(max-width: 980px) 100vw, 28vw"
+                  style={{ objectFit: "cover", objectPosition: "50% 35%" }}
+                />
+              </div>
+
+              <div className="pricingVisualSmall">
+                <Image
+                  src="/media/hero.png"
+                  alt="Class"
+                  fill
+                  sizes="(max-width: 980px) 60vw, 14vw"
+                  style={{ objectFit: "cover", objectPosition: "52% 62%" }}
+                />
+              </div>
+            </aside>
+          </div>
+        </Reveal>
+
         <Reveal as="section" id="how" className="section" delay={80}>
           <div className="container">
             <div className="sectionHead">
