@@ -275,15 +275,6 @@ export default function Page() {
                 />
               </div>
 
-              <div className="pricingVisualSmall">
-                <Image
-                  src="/media/hero.png"
-                  alt="Class"
-                  fill
-                  sizes="(max-width: 980px) 60vw, 14vw"
-                  style={{ objectFit: "cover", objectPosition: "52% 62%" }}
-                />
-              </div>
             </aside>
           </div>
         </Reveal>
