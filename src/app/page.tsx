@@ -185,6 +185,53 @@ export default function Page() {
           </div>
         </Reveal>
 
+        <Reveal as="section" className="promoLead" delay={79}>
+          <div className="promoLeadInner">
+            <div className="promoLeadMedia" aria-hidden="true">
+              <Image
+                src="/media/about.png"
+                alt=""
+                fill
+                sizes="(max-width: 980px) 100vw, 40vw"
+                className="promoLeadImg"
+              />
+            </div>
+
+            <div className="promoLeadFormWrap">
+              <p className="promoLeadKicker">READY TO MOVE AND FEEL BETTER?</p>
+
+              <h2 className="promoLeadTitle">
+                Discover the Joy of Movement and Get <span>20% Off</span> to Begin
+              </h2>
+
+              <p className="promoLeadText">
+                At Aligna, we believe in the art of mindful movement. Our studio offers a serene space where body and
+                mind come into harmony through graceful, intentional practice.
+              </p>
+
+              <form className="promoLeadForm" action="#" method="post">
+                <label className="srOnly" htmlFor="leadName">Your name</label>
+                <input id="leadName" name="name" type="text" placeholder="YOUR NAME" className="promoInput" />
+
+                <label className="srOnly" htmlFor="leadEmail">Your email</label>
+                <input id="leadEmail" name="email" type="email" placeholder="YOUR EMAIL" className="promoInput" />
+
+                <label className="srOnly" htmlFor="leadClass">Choose your class</label>
+                <select id="leadClass" name="class" className="promoSelect" defaultValue="">
+                  <option value="" disabled>
+                    CHOOSE YOUR CLASS
+                  </option>
+                  <option value="toning">Strength & Toning</option>
+                  <option value="recovery">Relaxation & Recovery</option>
+                  <option value="mobility">Stretching & Mobility</option>
+                </select>
+
+                <button type="submit" className="promoSubmit">BOOK FIRST CLASS</button>
+              </form>
+            </div>
+          </div>
+        </Reveal>
+
         <Reveal as="section" id="how" className="section" delay={80}>
           <div className="container">
             <div className="sectionHead">
