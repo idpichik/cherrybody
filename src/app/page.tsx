@@ -139,6 +139,52 @@ export default function Page() {
           </div>
         </Reveal>
 
+        <Reveal as="section" className="classesShowcase" delay={78}>
+          <div className="classesShowcaseInner">
+            {[
+              {
+                meta: "Partner Pilates / Mobility",
+                title: "STRENGTH & TONING",
+                img: "/media/about.png",
+                pos: "45% 38%",
+              },
+              {
+                meta: "Group Classes / Relaxation",
+                title: "RELAXATION & RECOVERY",
+                img: "/media/hero.png",
+                pos: "50% 60%",
+              },
+              {
+                meta: "Group Classes / Mobility",
+                title: "STRETCHING & MOBILITY",
+                img: "/media/hero.png",
+                pos: "62% 40%",
+              },
+            ].map((item) => (
+              <article key={item.title} className="classCard">
+                <div className="classCardMedia">
+                  <Image
+                    src={item.img}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 980px) 100vw, 33vw"
+                    style={{ objectFit: "cover", objectPosition: item.pos }}
+                  />
+                </div>
+
+                <div className="classCardMeta">{item.meta}</div>
+
+                <div className="classCardFooter">
+                  <h3 className="classCardTitle">{item.title}</h3>
+                  <a className="classCardArrow" href="#classes" aria-label={`Open ${item.title}`}>
+                    <span aria-hidden="true">⟶</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Reveal>
+
         <Reveal as="section" id="how" className="section" delay={80}>
           <div className="container">
             <div className="sectionHead">
