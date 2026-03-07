@@ -1,43 +1,43 @@
-﻿import Image from "next/image";
+import Image from "next/image";
+import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import styles from "./HeroAlignaExact.module.css";
 
 export default function HeroAlignaExact() {
   return (
     <Reveal as="section" className={styles.hero} delay={0}>
-      {/* HEADER */}
       <header className={styles.header}>
         <div className={styles.container}>
           <div className={styles.headerInner}>
-            <a className={styles.logo} href="/">
+            <Link className={styles.logo} href="/">
               CherryBody
-            </a>
+            </Link>
 
             <nav className={styles.nav} aria-label="Primary">
-              <a className={styles.navLink} href="#demos">
-                DEMOS
+              <a className={styles.navLink} href="#how">
+                О МЕТОДЕ
               </a>
-              <a className={styles.navLink} href="#about">
-                ABOUT US
+              <a className={styles.navLink} href="#how">
+                КАК ЭТО РАБОТАЕТ
               </a>
-              <a className={styles.navLink} href="#classes">
-                CLASSES
+              <a className={styles.navLink} href="#tariff">
+                ПРОГРАММА
               </a>
-              <a className={styles.navLink} href="#events">
-                EVENTS
+              <a className={styles.navLink} href="#result">
+                РЕЗУЛЬТАТЫ
               </a>
-              <a className={styles.navLink} href="#pages">
-                ALL PAGES
+              <a className={styles.navLink} href="#tariff">
+                ТАРИФЫ
               </a>
             </nav>
 
             <div className={styles.actions}>
-              <a className={styles.phone} href="tel:+18004567890">
-                +1 (800) 456-7890
+              <a className={styles.phone} href="#lead">
+                НАПИСАТЬ НАМ
               </a>
 
               <a className={styles.book} href="#lead">
-                BOOK CLASS
+                ОСТАВИТЬ ЗАЯВКУ
                 <span className={styles.bookPlus} aria-hidden="true">
                   +
                 </span>
@@ -47,59 +47,55 @@ export default function HeroAlignaExact() {
         </div>
       </header>
 
-      {/* MAIN */}
       <div className={styles.main}>
         <div className={styles.container}>
           <div className={styles.banner}>
             <div className={styles.left}>
-              <div className={styles.titleWrap}>
-                <div className={styles.kicker}>CRAFTED FOR WOMEN</div>
+              <div className={styles.kicker}>СОЗДАНО ДЛЯ ЖЕНЩИН</div>
 
-                <h1 className={styles.title}>
-                  Graceful Body
-                  <br />
-                  Movement
-                </h1>
-              </div>
+              <h1 className={styles.title}>
+                Грудь
+                <br />
+                без
+                <br />
+                пластики
+              </h1>
 
-              <div className={styles.textWrap}>
-                <p className={styles.lead}>
-                  At Aligna, we believe in the art of mindful movement. Our studio offers a serene space where body and
-                  mind come into harmony through graceful, intentional practice.
-                </p>
+              <p className={styles.lead}>
+                Программа сопровождения по естественному восстановлению красоты и формы женской груди без хирургического вмешательства. Для женщин, которые хотят иметь роскошные формы естественным путём.
+              </p>
 
-                <div className={styles.ctaRow}>
-                  <a className={styles.primaryCta} href="#classes">
-                    OUR CLASSES
-                    <span className={styles.primaryPlus} aria-hidden="true">
-                      +
-                    </span>
-                  </a>
+              <div className={styles.ctaRow}>
+                <a className={styles.primaryCta} href="#tariff">
+                  СМОТРЕТЬ ТАРИФЫ
+                  <span className={styles.primaryPlus} aria-hidden="true">
+                    +
+                  </span>
+                </a>
 
-                  <a className={styles.secondaryCta} href="#about">
-                    MEET ALIGNA STUDIO <span className={styles.arrow} aria-hidden="true">→</span>
-                  </a>
-                </div>
+                <a className={styles.secondaryCta} href="#how">
+                  КАК ЭТО РАБОТАЕТ <span className={styles.arrow} aria-hidden="true">→</span>
+                </a>
               </div>
             </div>
 
-            {/* (правая часть намеренно пустая — картинка отдельным absolute-слоем как в Aligna) */}
             <div className={styles.rightSpacer} aria-hidden="true" />
           </div>
         </div>
       </div>
 
-      {/* RIGHT IMAGE MASK (Aligna exact layout) */}
       <div className={styles.media} aria-hidden="true">
-        <div className={styles.circle}>
-          <Image
-            src="/media/hero.png"
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 980px) 100vw, 915px"
-            className={styles.mediaImg}
-          />
+        <div className={styles.mediaMask}>
+          <div className={styles.circle}>
+            <Image
+              src="/media/hero.png"
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 980px) 100vw, 915px"
+              className={styles.mediaImg}
+            />
+          </div>
         </div>
       </div>
     </Reveal>

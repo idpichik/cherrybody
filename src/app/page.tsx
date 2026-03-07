@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Reveal from "@/components/Reveal";
-import SplitCta from "@/components/SplitCta";
 
 import HeroAlignaExact from "@/components/HeroAlignaExact";
 
@@ -17,12 +16,6 @@ export default function Page() {
     { t: "Самочувствие", d: "Больше уверенности, спокойствия и связи с телом — без насилия над собой." },
   ];
 
-  const faq = [
-    { q: "Это точно без операций и «жёстких» методов?", a: "Да. Подход бережный: осанка, практика, привычки. Система вместо обещаний." },
-    { q: "Сколько длится курс?", a: "База — 8 недель. Дальше подставим точные детали из ваших материалов." },
-    { q: "Если мне не всё понятно — можно сначала оставить заявку?", a: "Да. Можно купить сразу или оставить заявку — поможем разобраться." },
-  ];
-
   return (
     <div>
       <main>
@@ -30,256 +23,313 @@ export default function Page() {
 {/* HERO (Aligna-like) */}
 {/* HERO (Aligna-like) */}
 <HeroAlignaExact />
+<Reveal as="section" className="featuresStrip" delay={60}>
+          <div className="featuresStripInner">
+            {[
+              {
+                icon: "🫶",
+                title: "БЕЗ ХИРУРГИИ",
+                text: "Бережный подход к восстановлению формы груди без операций и жёсткого вмешательства.",
+              },
+              {
+                icon: "🥗",
+                title: "РАБОТА С ОСАНКОЙ",
+                text: "Через осанку, положение корпуса и телесные привычки улучшаем силуэт и подачу тела.",
+              },
+              {
+                icon: "🎯",
+                title: "МЯГКИЕ ПРАКТИКИ",
+                text: "Простые и понятные упражнения, которые можно встроить в обычный ритм жизни.",
+              },
+              {
+                icon: "🏋️",
+                title: "ЕСТЕСТВЕННЫЙ РЕЗУЛЬТАТ",
+                text: "Больше уверенности, женственности и красивой формы естественным путём.",
+              },
+            ].map((item) => (
+              <article key={item.title} className="featureCard">
+                <div className="featureIcon" aria-hidden="true">
+                  {item.icon}
+                </div>
+                <h3 className="featureTitle">{item.title}</h3>
+                <p className="featureText">{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </Reveal>
 
-<Reveal as="section" id="how" className="section" delay={80}>
-          <div className="container">
-            <div className="sectionHead">
-              <h2 className="h2">Как это работает</h2>
-              <div className="sectionSub">Выясняем цель → даём практики → закрепляем привычками. Понятно, спокойно, структурно.</div>
+        <Reveal as="section" className="philosophyBlock" delay={70}>
+          <div className="philosophyInner">
+            <div className="philosophyVisual" aria-hidden="true">
+              <Image
+                src="/media/philosophy-soft.png"
+                alt=""
+                fill
+                sizes="(max-width: 980px) 100vw, 420px"
+                className="philosophyImage"
+              />
             </div>
 
-            <div className="panel">
-              <div className="grid3">
-                {how.map((x) => (
-                  <div key={x.t} className="card">
-                    <div className="iconDot" aria-hidden="true" />
-                    <h3 className="cardTitle">{x.t}</h3>
-                    <p className="cardText">{x.d}</p>
-                  </div>
-                ))}
+                        <div className="philosophyContent">
+              <p className="philosophyKicker">НАША ФИЛОСОФИЯ</p>
+
+              <h2 className="philosophyTitle">
+                «Красота и форма груди начинаются с бережной работы с телом».
+              </h2>
+
+              <p className="sectionSub" style={{ marginTop: "20px", maxWidth: "52ch" }}>
+                CherryBody помогает мягко восстановить силуэт, осанку и женственность естественным путём — без
+                хирургического вмешательства.
+              </p>
+
+              <a className="philosophyLink" href="#how">
+                УЗНАТЬ О МЕТОДЕ <span aria-hidden="true">⟶</span>
+              </a>
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal as="section" className="marqueeCta" delay={75}>
+          <div className="marqueeCtaInner">
+            <div className="marqueeCtaTrack" aria-hidden="true">
+              <div className="marqueeCtaRow">
+                <span>СВОЕ ТЕЛО</span>
+                <span className="marqueeCtaStar">✦</span>
+                <span>ВЫРОВНЯЙТЕ СПИНУ</span>
+                <span className="marqueeCtaStar">✦</span>
+                <span>СВОЕ ТЕЛО</span>
+                <span className="marqueeCtaStar">✦</span>
+                <span>ВЫРОВНЯЙТЕ СПИНУ</span>
+                <span className="marqueeCtaStar">✦</span>
+              </div>
+              <div className="marqueeCtaRow">
+                <span>СВОЕ ТЕЛО</span>
+                <span className="marqueeCtaStar">✦</span>
+                <span>ВЫРОВНЯЙТЕ СПИНУ</span>
+                <span className="marqueeCtaStar">✦</span>
+                <span>СВОЕ ТЕЛО</span>
+                <span className="marqueeCtaStar">✦</span>
+                <span>ВЫРОВНЯЙТЕ СПИНУ</span>
+                <span className="marqueeCtaStar">✦</span>
               </div>
             </div>
+
+            <p className="marqueeCtaText">
+              Мягкая телесная работа, осанка и регулярные практики помогают восстановить форму груди естественным путём — бережно, спокойно и без хирургического вмешательства.
+            </p>
+
+            <a className="marqueeCtaButton" href="#how">
+              УЗНАТЬ О ПРОГРАММЕ
+              <span className="marqueeCtaButtonIcon" aria-hidden="true">
+                ✦
+              </span>
+            </a>
           </div>
         </Reveal>
 
-        {/* RESULTS */}
-        <Reveal as="section" id="result" className="section" delay={110}>
-          <div className="container">
-            <div className="sectionHead">
-              <h2 className="h2">Что вы получите</h2>
-              <div className="sectionSub">Лёгкость, доверие, эстетика и конкретика — без «перегруза».</div>
-            </div>
-
-            <div className="grid3">
-              {results.map((x) => (
-                <div key={x.t} className="card">
-                  <div className="iconDot" aria-hidden="true" />
-                  <h3 className="cardTitle">{x.t}</h3>
-                  <p className="cardText">{x.d}</p>
+        <Reveal as="section" className="classesShowcase" delay={78}>
+          <div className="classesShowcaseInner">
+            {[
+              {
+                meta: "Бережная практика / осанка",
+                title: "ОСАНКА И СИЛУЭТ",
+                img: "/media/class-posture-silhouette.png",
+                pos: "50% 42%",
+              },
+              {
+                meta: "Мягкое восстановление / тело",
+                title: "ФОРМА И ЖЕНСТВЕННОСТЬ",
+                img: "/media/class-form-femininity.png",
+                pos: "50% 38%",
+              },
+              {
+                meta: "Регулярные занятия / результат",
+                title: "ТОНУС И УВЕРЕННОСТЬ",
+                img: "/media/class-tone-confidence.png",
+                pos: "50% 35%",
+              },
+            ].map((item) => (
+              <article key={item.title} className="classCard">
+                <div className="classCardMedia">
+                  <Image
+                    src={item.img}
+                    alt={item.title}
+                    fill
+                    sizes="(max-width: 980px) 100vw, 33vw"
+                    style={{ objectFit: "cover", objectPosition: item.pos }}
+                  />
                 </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
 
-        {/* QUOTE + PRICE */}
-        <Reveal as="section" className="section" delay={140}>
-          <div className="container">
-            <div className="quoteGrid panel">
-              <div>
-                <p className="quote">
-                  “Премиальность — это когда всё ощущается спокойно и дорого: шрифт, воздух, логика и один понятный следующий шаг.”
-                </p>
-                <div className="quoteHint">
-                  Следующий шаг у нас — либо покупка, либо заявка. Это и есть правильная продающая логика.
+                <div className="classCardMeta">{item.meta}</div>
+
+                <div className="classCardFooter">
+                  <h3 className="classCardTitle">{item.title}</h3>
+                  <a className="classCardArrow" href="#classes" aria-label={`Open ${item.title}`}>
+                    <span aria-hidden="true">⟶</span>
+                  </a>
                 </div>
-              </div>
+              </article>
+            ))}
+          </div>
+        </Reveal>
 
-              <div className="priceBox">
-                <p className="priceBig">35&nbsp;000&nbsp;₽</p>
-                <p className="priceMeta">Тариф: <b>«Путь к роскошной груди»</b></p>
-                <p className="priceMeta">Один тариф. Можно купить сразу или сначала оставить заявку.</p>
-                <div className="priceActions">
-                  <a className="btn btnPrimary" href="#tariff">Купить</a>
-                  <a className="btn btnGhost" href="#lead">Оставить заявку</a>
-                </div>
-              </div>
+        <Reveal as="section" className="promoLead" delay={79}>
+          <div className="promoLeadInner">
+            <div className="promoLeadMedia" aria-hidden="true">
+              <Image
+                src="/media/about.png"
+                alt=""
+                fill
+                sizes="(max-width: 980px) 100vw, 40vw"
+                className="promoLeadImg"
+              />
+            </div>
+
+            <div className="promoLeadFormWrap">
+              <p className="promoLeadKicker">ГОТОВЫ НАЧАТЬ ПУТЬ К ЕСТЕСТВЕННОЙ ФОРМЕ?</p>
+
+              <h2 className="promoLeadTitle">
+                Оставьте заявку и узнайте, <span>с чего начать</span> восстановление формы груди
+              </h2>
+
+              <p className="promoLeadText">
+                Мы расскажем, как проходит программа, кому она подходит и какой путь даст лучший результат именно для вас.
+              </p>
+
+              <form className="promoLeadForm" action="#" method="post">
+                <label className="srOnly" htmlFor="leadName">Your name</label>
+                <input id="leadName" name="name" type="text" placeholder="ВАШЕ ИМЯ" className="promoInput" />
+
+                <label className="srOnly" htmlFor="leadEmail">Your email</label>
+                <input id="leadEmail" name="email" type="email" placeholder="ВАШ TELEGRAM ИЛИ EMAIL" className="promoInput" />
+
+                <label className="srOnly" htmlFor="leadClass">Choose your class</label>
+                <select id="leadClass" name="class" className="promoSelect" defaultValue="">
+                  <option value="" disabled>
+                    ЧТО ВАС ИНТЕРЕСУЕТ
+                  </option>
+                  <option value="toning">Восстановление формы груди</option>
+                  <option value="recovery">Осанка и силуэт</option>
+                  <option value="mobility">Хочу узнать о программе</option>
+                </select>
+
+                <button type="submit" className="promoSubmit">ОСТАВИТЬ ЗАЯВКУ</button>
+              </form>
             </div>
           </div>
         </Reveal>
 
-        {/* MARQUEE */}
-        <Reveal as="div" className="marquee" aria-hidden="true" delay={120}>
-          <div className="marqueeInner">
-            <span className="marqueeItem">Естественная форма</span><span className="star" />
-            <span className="marqueeItem">Осанка и телесность</span><span className="star" />
-            <span className="marqueeItem">Мягкий подход</span><span className="star" />
-            <span className="marqueeItem">Естественная форма</span><span className="star" />
-            <span className="marqueeItem">Осанка и телесность</span><span className="star" />
-            <span className="marqueeItem">Мягкий подход</span><span className="star" />
-          </div>
-        </Reveal>
+        <Reveal as="section" className="pricingShowcase" delay={79}>
+          <div className="pricingWrap">
+            <div className="pricingLeft">
+              <p className="pricingKicker">ТАРИФЫ И ФОРМАТЫ СОПРОВОЖДЕНИЯ</p>
+              <h2 className="pricingTitle">Выберите формат работы, который подходит под вашу цель, темп и уровень поддержки</h2>
 
-        {/* ATMOSPHERE */}
-        <Reveal as="section" className="section" delay={140}>
-          <div className="container">
-            <div className="sectionHead">
-              <h2 className="h2">Атмосфера</h2>
-              <div className="sectionSub">Пока используем одну фотографию, позже подставим реальные кадры/видео.</div>
-            </div>
-          </div>
-
-          <div className="bleed">
-            <div className="galleryWide">
-              <div className="galleryGrid">
+              <div className="pricingGrid">
                 {[
-                  { pos: "50% 20%" },
-                  { pos: "60% 35%" },
-                  { pos: "45% 55%" },
-                ].map((x, i) => (
-                  <Reveal key={i} as="div" className="frame" delay={i * 90}>
-                    <Image
-                      src="/media/hero.png"
-                      alt="Фото"
-                      fill
-                      sizes="(max-width: 980px) 92vw, 30vw"
-                      style={{ objectFit: "cover", objectPosition: x.pos }}
-                    />
-                  </Reveal>
+                  { name: "СТАРТОВЫЙ ТАРИФ", desc: "(Интенсив «От цели к результату» на 21 день для быстрого старта)", inc: "Включает: 21 день практики", price: "10 000 ₽" },
+                  { name: "CHERRYSYSTEM PRO", desc: "(Программа сопровождения на 2 месяца: всё включено)", inc: "Включает: 2 месяца сопровождения", price: "120 000 ₽", popular: true },
+                  { name: "CHERRYSYSTEM", desc: "(Самостоятельная работа: полный курс без сопровождения)", inc: "Включает: полный курс без сопровождения", price: "45 000 ₽" },
+                  { name: "СОПРОВОЖДЕНИЕ 6 МЕСЯЦЕВ", desc: "(Глубокая персональная работа для устойчивого результата)", inc: "Включает: 6 месяцев сопровождения", price: "250 000 ₽" },
+                ].map((plan) => (
+                  <article key={plan.name} className="pricingCard">
+                    {plan.popular ? <div className="pricingPopular">ОСНОВНОЙ ТАРИФ</div> : null}
+                    <h3 className="pricingCardTitle">{plan.name}</h3>
+                    <p className="pricingDesc">{plan.desc}</p>
+                    <p className="pricingInc">{plan.inc}</p>
+                    <p className="pricingPrice">{plan.price}</p>
+                    <a className="pricingBuy" href="#lead">
+                      ВЫБРАТЬ ТАРИФ <span aria-hidden="true">⟶</span>
+                    </a>
+                  </article>
                 ))}
               </div>
             </div>
+
+            <aside className="pricingRight">
+              <a className="pricingPackagesBtn" href="#tariff">
+                ПОДРОБНЕЕ О ТАРИФАХ
+                <span aria-hidden="true">✦</span>
+              </a>
+
+              <div className="pricingVisualMain">
+                <Image
+                  src="/media/about.png"
+                  alt="Instructor"
+                  fill
+                  sizes="(max-width: 980px) 100vw, 28vw"
+                  style={{ objectFit: "cover", objectPosition: "50% 35%" }}
+                />
+              </div>
+
+            </aside>
           </div>
         </Reveal>
 
-        {/* NEW: Aligna-style split dark block */}
-        <Reveal as="section" className="section" delay={160}>
-          <SplitCta />
-        </Reveal>
-
-        {/* REVIEWS */}
-        <Reveal as="section" id="reviews" className="section" delay={170}>
-          <div className="container">
-            <div className="sectionHead">
-              <h2 className="h2">Отзывы</h2>
-              <div className="sectionSub">Здесь позже подставим реальные отзывы. Сейчас — форма и ритм секции.</div>
+      {/* FOOTER */}
+        <Reveal as="footer" className="brandFooter" delay={90}>
+          <div className="brandFooterInner">
+            <div className="brandFooterVisual">
+              <Image
+                src="/media/footer.jpg"
+                alt="CherryBody"
+                fill
+                sizes="100vw"
+                style={{ objectFit: "cover", objectPosition: "center" }}
+              />
             </div>
 
-            <div className="noteGrid">
-              {[
-                { t: "Стало легче держать осанку, и ощущение тела — совсем другое.", n: "Алина", r: "28 лет" },
-                { t: "Очень мягко. Без надрыва — но эффект заметный.", n: "Мария", r: "31 год" },
-                { t: "Появилось больше уверенности и «собранности» в силуэте.", n: "Екатерина", r: "26 лет" },
-              ].map((x, i) => (
-                <Reveal key={x.n} as="div" className="note" delay={i * 90}>
-                  <p className="noteText">“{x.t}”</p>
-                  <div className="noteMeta">{x.n}</div>
-                  <div className="noteRole">{x.r}</div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </Reveal>
+            <div className="brandFooterPanel">
+              <div className="brandFooterTop">
+                <div className="brandFooterNewsletter">
+                  <p className="brandFooterLabel">ЗАЯВКА / НОВОСТИ</p>
 
-        {/* TARIFF */}
-        <Reveal as="section" id="tariff" className="section" delay={160}>
-          <div className="container">
-            <div className="sectionHead">
-              <h2 className="h2">Тариф</h2>
-              <div className="sectionSub">Дальше сюда просто подставим твои готовые тексты/описания/что входит.</div>
-            </div>
-
-            <div className="panel">
-              <div className="grid3">
-                <div className="card">
-                  <div className="iconDot" aria-hidden="true" />
-                  <h3 className="cardTitle">Путь к роскошной груди</h3>
-                  <p className="cardText">8 недель. Доступ к материалам на сайте. Практики + привычки + структура.</p>
+                  <div className="brandFooterInputRow">
+                    <input
+                      type="text"
+                      placeholder="Ваш e-mail или Telegram"
+                      className="brandFooterInput"
+                    />
+                    <span className="brandFooterArrow" aria-hidden="true">→</span>
+                  </div>
                 </div>
 
-                <div className="card">
-                  <div className="iconDot" aria-hidden="true" />
-                  <h3 className="cardTitle">Стоимость</h3>
-                  <p className="cardText">
-                    <b style={{ fontSize: 20 }}>35&nbsp;000&nbsp;₽</b><br />
-                    Можно оплатить сразу. Если есть вопросы — оставь заявку.
-                  </p>
-                </div>
+                <div className="brandFooterCols">
+                  <div className="brandFooterCol">
+                    <p className="brandFooterColTitle">ПРОГРАММА</p>
+                    <a href="#">О методе</a>
+                    <a href="#">Форматы работы</a>
+                    <a href="#">Тарифы</a>
+                    <a href="#">Оставить заявку</a>
+                  </div>
 
-                <div className="card">
-                  <div className="iconDot" aria-hidden="true" />
-                  <h3 className="cardTitle">Следующий шаг</h3>
-                  <div style={{ display: "grid", gap: 10, marginTop: 10 }}>
-                    <a className="btn btnPrimary" href="#lead" style={{ width: "100%" }}>Оставить заявку</a>
-                    <a className="btn btnGhost" href="#lead" style={{ width: "100%" }}>Купить (пока заглушка)</a>
+                  <div className="brandFooterCol">
+                    <p className="brandFooterColTitle">СВЯЗЬ</p>
+                    <a href="#">Telegram</a>
+                    <a href="#">Instagram</a>
+                    <a href="#">WhatsApp</a>
+                  </div>
+
+                  <div className="brandFooterCol">
+                    <p className="brandFooterColTitle">КОНТАКТ</p>
+                    <span>Поддержка — через заявку</span>
+                    <span>Ответим лично</span>
+                    <span>CherryBody</span>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </Reveal>
 
-        {/* FAQ */}
-        <Reveal as="section" id="faq" className="section" delay={130}>
-          <div className="container">
-            <div className="sectionHead">
-              <h2 className="h2">FAQ</h2>
-              <div className="sectionSub">Коротко и по делу — как у “дорогих” лендингов.</div>
-            </div>
-
-            <div className="faq">
-              {faq.map((x) => (
-                <details key={x.q}>
-                  <summary>{x.q}</summary>
-                  <p>{x.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-
-        {/* LEAD */}
-        <Reveal as="section" id="lead" className="section" delay={120}>
-          <div className="container">
-            <div className="panel">
-              <div className="sectionHead">
-                <h2 className="h2">Оставить заявку</h2>
-                <div className="sectionSub">Пока визуальная форма (без отправки). Подключим позже Telegram/почту/CRM.</div>
-              </div>
-
-              <div className="grid3">
-                <div className="card">
-                  <h3 className="fieldTitle">Имя</h3>
-                  <input className="input" placeholder="Ваше имя" />
-                </div>
-
-                <div className="card">
-                  <h3 className="fieldTitle">Контакт</h3>
-                  <input className="input" placeholder="Telegram / WhatsApp / Email" />
-                </div>
-
-                <div className="card">
-                  <h3 className="fieldTitle">Отправить</h3>
-                  <button className="btn btnPrimary" style={{ width: "100%" }}>Отправить заявку (заглушка)</button>
-                  <div style={{ color: "rgba(25,19,17,.55)", fontSize: 12, marginTop: 10, lineHeight: 1.5 }}>
-                    Реальную отправку добавим на следующем шаге.
-                  </div>
+              <div className="brandFooterBottom">
+                <div className="brandFooterWord">CherryBody</div>
+                <div className="brandFooterMeta">
+                  <span>© CherryBody. Все права защищены.</span>
                 </div>
               </div>
             </div>
           </div>
         </Reveal>
+
       </main>
-
-      <footer className="footerDark">
-        <div className="container">
-          <div className="footerDarkTop">
-            <div className="footerDarkLogo">CherryBody</div>
-            <nav className="footerDarkNav" aria-label="Footer">
-              <a href="#how">Как это работает</a>
-              <a href="#result">Что вы получите</a>
-              <a href="#tariff">Тариф</a>
-              <a href="#faq">FAQ</a>
-              <a href="#lead">Заявка</a>
-            </nav>
-          </div>
-
-          <div className="footerDarkMeta">
-            <div>© CherryBody</div>
-            <div>Грудь без пластики • мягкий подход</div>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
